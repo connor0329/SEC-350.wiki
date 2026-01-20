@@ -219,6 +219,24 @@ On log01, the /etc/rsyslog.conf file needs to be modified to receive syslog mess
 Create the above file, `/etc/rsyslog.d/sec350.conf` and restart rsyslog on web01
 
 
+## Test rsyslog messaging from web01 to log01
+
+### On log01, tail -f the /var/log/messages file
+
+`sudo tail -f /var/log/messages`
+
+### On web01, use the local logger utility to send a syslog message
+
+```bash 
+sudo systemctl restart rsyslog
+logger -t test TESTFROMWEB01TOLOG01
+```
+
+*Message Recieved on log01**
+
+<img width="986" height="183" alt="image" src="https://github.com/user-attachments/assets/4f4f70fb-c074-4027-8af4-f4a591113f4f" />
+
+
 # Important Info 
 
 ## What is NAT 
