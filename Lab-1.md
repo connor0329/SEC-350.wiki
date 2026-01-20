@@ -171,6 +171,13 @@ systemctl status httpd
 
 4. <img width="348" height="214" alt="image" src="https://github.com/user-attachments/assets/3100dfd9-3fbc-4491-a7e0-198722ba11aa" />
 
+### Save Configs
+
+* nmtui > Edit a Connection > deactive > activate
+
+## Configuring rsyslog services on log01
+
+
 
 # Important Info 
 
