@@ -163,13 +163,13 @@ systemctl status httpd
 
 ### Steps
 
-<img width="296" height="167" alt="image" src="https://github.com/user-attachments/assets/1c59c24b-fb8e-4024-a249-077fbc459753" />
+1. <img width="296" height="167" alt="image" src="https://github.com/user-attachments/assets/1c59c24b-fb8e-4024-a249-077fbc459753" />
 
-<img width="470" height="129" alt="image" src="https://github.com/user-attachments/assets/66651e32-ae0a-4642-83a8-10521d16e71c" />
+2. <img width="470" height="129" alt="image" src="https://github.com/user-attachments/assets/66651e32-ae0a-4642-83a8-10521d16e71c" />
 
-<img width="460" height="413" alt="image" src="https://github.com/user-attachments/assets/3189f6ef-1284-4b51-a392-4fc03069c61e" />
+3. <img width="460" height="413" alt="image" src="https://github.com/user-attachments/assets/3189f6ef-1284-4b51-a392-4fc03069c61e" />
 
-<img width="348" height="214" alt="image" src="https://github.com/user-attachments/assets/3100dfd9-3fbc-4491-a7e0-198722ba11aa" />
+4. <img width="348" height="214" alt="image" src="https://github.com/user-attachments/assets/3100dfd9-3fbc-4491-a7e0-198722ba11aa" />
 
 
 # Important Info 
