@@ -18,7 +18,10 @@
 
 ### fw01 Config
 
-vyOS is a fully functional but console based network appliance that will be used as a router and firewall
+**VyOS is a fully functional but console based network appliance that will be used as a router and firewall((
    
- 
+**Configure, Commit, Save and Exit … Learn this!**
+
+VyOS configuration is very similar to Cisco.  Changes are made to the running configuration by entering “configure” mode.  These changes are applied to the running configuration via “commit”.  The changes persist after reload only if you “save” them.  You leave configuration mode via the “exit” command.
+
    
