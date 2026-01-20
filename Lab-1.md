@@ -24,6 +24,12 @@
 
 VyOS configuration is very similar to Cisco.  Changes are made to the running configuration by entering “configure” mode.  These changes are applied to the running configuration via “commit”.  The changes persist after reload only if you “save” them.  You leave configuration mode via the “exit” command.
 
+### Add the DMZ and LAN network Devices
+
+<img width="505" height="176" alt="image" src="https://github.com/user-attachments/assets/0c3d69a4-ab78-47bb-9670-0ef8a31ecf7a" />
+
+<img width="447" height="174" alt="image" src="https://github.com/user-attachments/assets/f1cf4894-b179-4428-9bc5-550c70a94f5f" />
+
 ### Setting the Hostname
 
 ```bash 
@@ -64,20 +70,20 @@ save
 
 **Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29**
 
-* Make sure web01 is on the DMZ network
+### Make sure web01 is on the DMZ network
 
 <img width="496" height="200" alt="image" src="https://github.com/user-attachments/assets/def86045-3209-4b41-8b99-6591fa6da5d2" />
 
-* Add a new sudo user
+### Add a new sudo user
 
 ```bash 
 adduser connor
 passwd connor
 usermod -aG wheel connor
 ```
-* Hostname using `nmtui` (make sure in root)
+### Hostname using `nmtui` (make sure in root)
    * Set Hostname > "web01-connor"
 
-* Network Config using `nmtui`
+### Network Config using `nmtui`
    * Edit a connection > ens18 > Manual IPv4 Configuration > ``
    * DNS and Default Gateway are both `10.0.17.2`
