@@ -64,3 +64,10 @@ save
 
 **Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29**
 
+* Add a new sudo user
+
+```bash 
+adduser connor
+passwd connor
+usermod -aG wheel connor
+```
