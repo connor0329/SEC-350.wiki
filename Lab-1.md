@@ -85,5 +85,9 @@ usermod -aG wheel connor
    * Set Hostname > "web01-connor"
 
 ### Network Config using `nmtui`
-   * Edit a connection > ens18 > Manual IPv4 Configuration > ``
-   * DNS and Default Gateway are both `10.0.17.2`
+   * Edit a connection > ens18 > Manual IPv4 Configuration > `172.16.50.3/29`
+   * DNS and Default Gateway are both `172.16.50.2`
+
+
+## Configuring fw01 for NAT and DNS Forwarding on fw01
+
