@@ -175,8 +175,39 @@ systemctl status httpd
 
 * nmtui > Edit a Connection > deactive > activate
 
+
 ## Configuring rsyslog services on log01
 
+log01 will be receiving syslog traffic from fw01 and web01. Allow UDP and TCP 514 for syslog traffic permanently. 
+
+### rsyslog Install
+
+```bash
+sudo yum install -y rsyslog
+sudo systemctl start rsyslog
+sudo systemctl enable --now rsyslog
+sudo systemctl status rsyslog
+```
+
+### Allow UDP and TCP port 514 for syslog traffic permanently
+
+```bash
+sudo firewall-cmd --permanent --add-port=514/udp
+sudo firewall-cmd --permanent --add-port=514/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all
+```
+<img width="358" height="185" alt="image" src="https://github.com/user-attachments/assets/248df720-db5a-453f-8158-3737e01674f4" />
+
+## Modify the rsyslog config file
+
+On log01, the /etc/rsyslog.conf file needs to be modified to receive syslog messages over ports 514 tcp and udp
+
+`sudo nano /etc/rsyslog.conf`
+
+<img width="386" height="123" alt="image" src="https://github.com/user-attachments/assets/788e6fa2-584f-46b5-b371-bd18d9f87d53" />
+
+`sudo systemctl restart rsyslog`
 
 
 # Important Info 
