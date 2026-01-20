@@ -33,3 +33,5 @@ commit
 save
 exit
 ```
+
+### Set a Description and IP Address for each Interface (`eth0`, `eth1`, `eth2`)
