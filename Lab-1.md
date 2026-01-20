@@ -52,3 +52,5 @@ save
 ### Gateway and DNS
 
 The SEC350-WAN interface on fw01 needs to be informed on how to get out to the internet.  We will set both the default gateway and DNS server to the SEC350-Gateway Firewall at 10.0.17.2.
+
+```bash
