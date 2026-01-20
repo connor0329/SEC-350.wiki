@@ -165,6 +165,8 @@ systemctl status httpd
 
 <img width="296" height="167" alt="image" src="https://github.com/user-attachments/assets/1c59c24b-fb8e-4024-a249-077fbc459753" />
 
+
+
 <img width="470" height="129" alt="image" src="https://github.com/user-attachments/assets/66651e32-ae0a-4642-83a8-10521d16e71c" />
 
 <img width="460" height="413" alt="image" src="https://github.com/user-attachments/assets/3189f6ef-1284-4b51-a392-4fc03069c61e" />
