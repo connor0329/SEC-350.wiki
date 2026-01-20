@@ -1,6 +1,6 @@
 # Lab
 
-### rw01 Config
+## rw01 Config
 
 **Linux system based upon Ubuntu (xubuntu) that will be used to test your firewall defenses**
 
@@ -16,7 +16,7 @@
    * DNS and Default Gateway are both `10.0.17.2`
 
 
-### fw01 Config
+## fw01 Config
 
 **VyOS is a fully functional but console based network appliance that will be used as a router and firewall**
    
