@@ -47,3 +47,4 @@ set interfaces ethernet eth2 address 172.16.150.2/24
 commit 
 save
 ```
+<img width="1106" height="366" alt="image" src="https://github.com/user-attachments/assets/1d2a8dc0-5ae0-4ae9-9533-50e513a29a64" />
