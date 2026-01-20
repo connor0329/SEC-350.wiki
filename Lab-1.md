@@ -59,3 +59,8 @@ set system name-server 10.0.17.2
 commit 
 save
 ```
+
+## web01 Config (Rocky Web Server)
+
+**Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29**
+
