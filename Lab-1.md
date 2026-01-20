@@ -115,7 +115,27 @@ commit
 save
 ```
 
+## log01 Config
 
+We are going to initially put our log server on the DMZ network, & later we will place this server in a segmented area of our network.
+
+### Make sure log01 is on the DMZ network
+
+<img width="479" height="169" alt="image" src="https://github.com/user-attachments/assets/6d82b3a2-4316-4231-84f3-bc925a4bdbfa" />
+
+### Add a new sudo user
+
+```bash 
+adduser connor
+passwd connor
+usermod -aG wheel connor
+```
+### Hostname using `nmtui` (make sure in root)
+   * Set Hostname > "log01-connor"
+
+### Network Config using `nmtui`
+   * Edit a connection > ens18 > Manual IPv4 Configuration > `172.16.50.5/29`
+   * DNS and Default Gateway are both `172.16.50.2`
 
 
 
