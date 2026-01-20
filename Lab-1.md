@@ -48,3 +48,7 @@ commit
 save
 ```
 <img width="1106" height="366" alt="image" src="https://github.com/user-attachments/assets/1d2a8dc0-5ae0-4ae9-9533-50e513a29a64" />
+
+### Gateway and DNS
+
+* The SEC350-WAN interface on fw01 needs to be informed on how to get out to the internet.  We will set both the default gateway and DNS server to the SEC350-Gateway Firewall at 10.0.17.2.
