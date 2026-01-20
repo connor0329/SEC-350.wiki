@@ -139,7 +139,22 @@ usermod -aG wheel connor
 
 ## Configuring httpd on web01
 
+### Install 
 
+`sudo yum install -y httpd`
+
+### Add ports 80 (http) and 443 (https) tcp 
+
+```bash
+firewall-cmd --permanent --add-port=80/tcp
+firewall-cmd --permanent --add-port=443/tcp
+firewall-cmd --reload
+firewall-cmd --query-port=80/tcp
+firewall-cmd --query-port=443/tcp
+systemctl start httpd
+systemctl enable httpd
+systemctl status httpd
+```
 
 
 # Important Info 
