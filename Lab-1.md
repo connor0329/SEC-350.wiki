@@ -210,6 +210,15 @@ On log01, the /etc/rsyslog.conf file needs to be modified to receive syslog mess
 `sudo systemctl restart rsyslog`
 
 
+## Configuring rsyslog client on web01
+
+<img width="723" height="45" alt="image" src="https://github.com/user-attachments/assets/f55782a5-1be6-45d8-ae05-15ea66d846d6" />
+
+<img width="671" height="132" alt="image" src="https://github.com/user-attachments/assets/815d3428-8e32-4d31-b6c9-b7fca25c0103" />
+
+Create the above file, `/etc/rsyslog.d/sec350.conf` and restart rsyslog on web01
+
+
 # Important Info 
 
 ## What is NAT 
