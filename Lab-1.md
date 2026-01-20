@@ -156,6 +156,20 @@ systemctl enable httpd
 systemctl status httpd
 ```
 
+## Testing httpd, configured on web01, from rw01
+
+* rw01's default gateway is 10.0.17.2, we need to tell it that any address in your DMZ should route via your firewall’s WAN interface. We do this with a static route on rw01.
+* In this case, we are saying that anything addressed to the 172.16.50.0/29 network will go through the 10.0.17.118 (WAN) router.
+
+### Steps
+
+<img width="296" height="167" alt="image" src="https://github.com/user-attachments/assets/1c59c24b-fb8e-4024-a249-077fbc459753" />
+
+<img width="470" height="129" alt="image" src="https://github.com/user-attachments/assets/66651e32-ae0a-4642-83a8-10521d16e71c" />
+
+<img width="460" height="413" alt="image" src="https://github.com/user-attachments/assets/3189f6ef-1284-4b51-a392-4fc03069c61e" />
+
+
 
 # Important Info 
 
