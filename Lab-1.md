@@ -27,8 +27,9 @@ VyOS configuration is very similar to Cisco.  Changes are made to the running co
 ### Setting the Hostname
 
 ```bash 
-passwd
-hey
-hi
-hello
+configure
+set system host-name fw01-savannah
+commit 
+save
+exit
 ```
