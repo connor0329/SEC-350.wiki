@@ -71,3 +71,6 @@ adduser connor
 passwd connor
 usermod -aG wheel connor
 ```
+* Hostname using `nmtui` (make sure in root)
+   * Set Hostname > "web01-connor"
+* 
