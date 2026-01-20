@@ -232,7 +232,7 @@ sudo systemctl restart rsyslog
 logger -t test TESTFROMWEB01TOLOG01
 ```
 
-*Message Recieved on log01**
+**Message Recieved on log01**
 
 <img width="986" height="183" alt="image" src="https://github.com/user-attachments/assets/4f4f70fb-c074-4027-8af4-f4a591113f4f" />
 
