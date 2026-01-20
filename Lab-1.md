@@ -18,7 +18,7 @@
 
 ### fw01 Config
 
-**VyOS is a fully functional but console based network appliance that will be used as a router and firewall((
+**VyOS is a fully functional but console based network appliance that will be used as a router and firewall**
    
 **Configure, Commit, Save and Exit … Learn this!**
 
