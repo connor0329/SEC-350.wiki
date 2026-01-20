@@ -91,3 +91,39 @@ usermod -aG wheel connor
 
 ## Configuring fw01 for NAT and DNS Forwarding on fw01
 
+### NAT
+
+```bash
+configure
+set nat source rule 10 description "NAT FROM DMZ to WAN" 
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 172.16.50.0/29
+set nat source rule 10 translation address masquerade
+commit 
+save
+```
+
+<img width="625" height="295" alt="image" src="https://github.com/user-attachments/assets/11e16347-7f01-4bc3-af09-e8deebec84fb" />
+
+### DNS Forwarding 
+
+```bash
+set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding allow-from 172.16.50.0/29
+set service dns forwarding system
+commit
+save
+```
+
+
+
+
+
+
+
+# Important Info 
+
+## What is NAT 
+
+
+
