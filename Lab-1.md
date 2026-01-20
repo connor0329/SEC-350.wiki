@@ -64,6 +64,10 @@ save
 
 **Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29**
 
+* Make sure web01 is on the DMZ network
+
+<img width="496" height="200" alt="image" src="https://github.com/user-attachments/assets/def86045-3209-4b41-8b99-6591fa6da5d2" />
+
 * Add a new sudo user
 
 ```bash 
@@ -73,4 +77,7 @@ usermod -aG wheel connor
 ```
 * Hostname using `nmtui` (make sure in root)
    * Set Hostname > "web01-connor"
-* 
+
+* Network Config using `nmtui`
+   * Edit a connection > ens18 > Manual IPv4 Configuration > ``
+   * DNS and Default Gateway are both `10.0.17.2`
