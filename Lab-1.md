@@ -137,6 +137,7 @@ usermod -aG wheel connor
    * Edit a connection > ens18 > Manual IPv4 Configuration > `172.16.50.5/29`
    * DNS and Default Gateway are both `172.16.50.2`
 
+## Configuring httpd on web01
 
 
 
