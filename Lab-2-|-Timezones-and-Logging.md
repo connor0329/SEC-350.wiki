@@ -212,6 +212,16 @@ commit
 save
 ```
 
+### Deliverable 7
+
+Submit  a screenshot showing the tree structure of log01 /var/log/remote-syslog directory as well as the contents of a failed login message from fw01.
+
+* Create a few failed login attempts on fw01
+
+
+
+
+
 
 
 
