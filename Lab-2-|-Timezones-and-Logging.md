@@ -89,6 +89,15 @@ sudo usermod -aG sudo connor
 
 ### Networking (nmtui)
 
+* Edit a connection > Wired connection 1 > Manual IPv4 Configuration > 172.16.150.10/24
+* Gateway and DNS are both 172.16.150.2
+
+
+### LAN NAT Rule
+
+> [!NOTE] 
+Remember that NAT source rule for DMZ from Week 1? You need to do something similar for the LAN.  Also, make sure to add additional DNS forwarding entries to take in account the new listening address as well as the allowed ip addresses for the LAN.
+
 
 
 
