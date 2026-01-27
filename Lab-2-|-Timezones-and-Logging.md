@@ -4,4 +4,5 @@ This lab sets up a centralized logging system with proper timestamp formatting. 
 
 ## Timezones 
 
-**Note:** You will see very quickly that none of your systems record the timezone within the syslog entry.  Without this data, it is challenging to develop a cohesive timeline for events that span multiple log sources and multiple time zones. We are going to fix this.
+[!NOTE]
+You will see very quickly that none of your systems record the timezone within the syslog entry.  Without this data, it is challenging to develop a cohesive timeline for events that span multiple log sources and multiple time zones. We are going to fix this.
