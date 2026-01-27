@@ -67,6 +67,10 @@ Provide a screenshot similar to the one below that shows increased fidelity as w
 <img width="476" height="54" alt="image" src="https://github.com/user-attachments/assets/1aa86819-7912-4c99-9040-4687f2198042" />
 
 
+## Set up mgmt01
+
+mgmt01 is an xubuntu system that will be used to simplify remote management, giving you the ability to copy/paste to your internal systems to include VyOS.
+
 
 
 
