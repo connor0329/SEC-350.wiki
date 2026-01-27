@@ -77,7 +77,17 @@ mgmt01 is an xubuntu system that will be used to simplify remote management, giv
 
 ### Sudo User 
 
-``
+```bash
+sudo adduser connor
+sudo usermod -aG sudo connor
+```
+
+### Hostname
+
+`sudo hostnamectl set-hostname mgmt01-connor`
+
+
+### Networking (nmtui)
 
 
 
