@@ -183,8 +183,15 @@ SSH into web01 from rw01, & make sure you type the wrong password at least once.
 
 <img width="435" height="96" alt="image" src="https://github.com/user-attachments/assets/251e614b-fd34-47c2-acd2-1d7537a55626" />
 
+`sudo systemctl restart rsyslog`
 
 #### web01
+
+`sudo cat /var/log/remote-syslog/web01-connor/2026.01.27.sshd.log`
+
+<img width="983" height="88" alt="image" src="https://github.com/user-attachments/assets/abe1ebd6-299b-4100-b983-a1efd8fb74a7" />
+
+
 
 
 
