@@ -103,7 +103,7 @@ Remember that NAT source rule for DMZ from Week 1? You need to do something simi
 ```bash
 configure 
 set nat source rule 20 description "NAT FROM DMZ to LAN"
-set nat source rule 20 outbound-interface ethernet name 'eth0'
+set nat source rule 20 outbound-interface name 'eth0'
 set nat source rule 20 source address 172.16.150.0/24 
 set nat source rule 20 translation address masquerade
 commit 
@@ -163,7 +163,21 @@ systemctl restart rsyslog
 
 * Above is Deliverable 5 
 
-## Logging 
+## Logging Authorization Events
+
+### web01
+
+We are going to modify the rsyslog client configuration on web01 so that authentication events are forwarded to our log server
+
+`nano /etc/rsyslog.d/sec350.conf`
+
+<img width="978" height="81" alt="image" src="https://github.com/user-attachments/assets/a92f17dc-e569-4af5-b02a-ab4cd16c8dd7" />
+
+* Add the above line
+
+### Testing 
+
+
 
 
 
