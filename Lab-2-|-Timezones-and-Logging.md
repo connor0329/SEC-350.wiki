@@ -13,5 +13,14 @@ The following screenshot demonstrates what we are talking about.  Though the dat
 
 ### rw01
 
-#### Edit the 
+#### Edit the main rsyslog.conf file 
+
+`sudo nano /etc/rsyslog.conf`
+
+<img width="434" height="255" alt="image" src="https://github.com/user-attachments/assets/c2210be2-682c-412b-b76d-88fa9269a74a" />
+
+* Comment out the above line in the rsyslog file 
+* By default, rsyslog does not use high precision timestamps
+
+
 
