@@ -75,7 +75,9 @@ mgmt01 is an xubuntu system that will be used to simplify remote management, giv
 
 <img width="458" height="174" alt="image" src="https://github.com/user-attachments/assets/3c68ffe5-fab8-4b47-8335-608a3f59f0af" />
 
+### Sudo User 
 
+``
 
 
 
