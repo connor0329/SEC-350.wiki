@@ -175,7 +175,22 @@ We are going to modify the rsyslog client configuration on web01 so that authent
 
 * Add the above line
 
-### Testing 
+### Testing using rw01 and web01
+
+#### rw01
+
+SSH into web01 from rw01, & make sure you type the wrong password at least once. 
+
+<img width="435" height="96" alt="image" src="https://github.com/user-attachments/assets/251e614b-fd34-47c2-acd2-1d7537a55626" />
+
+
+#### web01
+
+
+
+
+
+
 
 
 
