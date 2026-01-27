@@ -19,7 +19,7 @@ The following screenshot demonstrates what we are talking about.  Though the dat
 
 <img width="434" height="255" alt="image" src="https://github.com/user-attachments/assets/c2210be2-682c-412b-b76d-88fa9269a74a" />
 
-* Comment out the above line in the rsyslog file 
+* Comment out the above line in the rsyslog line 
 * By default, rsyslog does not use high precision timestamps
 
 `sudo systemctl restart rsyslog`
@@ -39,4 +39,19 @@ Provide a screenshot that shows increased fidelity as well as timezone/offset in
 `sudo nano /etc/rsyslog.conf`
 
 <img width="687" height="311" alt="image" src="https://github.com/user-attachments/assets/3b9852d0-ed2a-4928-a924-ef8a5c0d1b15" />
+
+* Comment out the above rsyslog line
+
+`sudo systemctl restart rsyslog`
+
+#### Deliverable 2
+
+Provide a screenshot that shows increased fidelity as well as timezone/offset information on web01
+
+<img width="499" height="41" alt="image" src="https://github.com/user-attachments/assets/88f665e7-6383-44c5-b74d-322ef9e05171" />
+
+###
+
+
+
 
