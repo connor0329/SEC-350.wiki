@@ -56,6 +56,15 @@ Provide a screenshot that shows increased fidelity as well as timezone/offset in
 
 `sudo nano /etc/rsyslog.conf`
 
+<img width="687" height="311" alt="image" src="https://github.com/user-attachments/assets/3b9852d0-ed2a-4928-a924-ef8a5c0d1b15" />
+
+`sudo systemctl restart rsyslog`
+
+#### Deliverable 3
+
+<img width="476" height="54" alt="image" src="https://github.com/user-attachments/assets/1aa86819-7912-4c99-9040-4687f2198042" />
+
+
 
 
 
