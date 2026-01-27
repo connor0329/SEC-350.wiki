@@ -102,16 +102,22 @@ Remember that NAT source rule for DMZ from Week 1? You need to do something simi
 
 ```bash
 configure 
-set nat source rule 10 description "NAT FROM DMZ to LAN"
-set nat source rule 10 outbound-interface eth0
-set nat source rule 10 source address 172.16.150.0/24 
-set nat source rule 10 translation address masquerade
+set nat source rule 20 description "NAT FROM DMZ to LAN"
+set nat source rule 20 outbound-interface ethernet name 'eth0'
+set nat source rule 20 source address 172.16.150.0/24 
+set nat source rule 20 translation address masquerade
+commit 
+save
 ```
-
+<img width="580" height="295" alt="image" src="https://github.com/user-attachments/assets/36b8bee8-993f-4df7-8d35-b2e7e6780ec4" />
 
 ### DNS Forwarding 
 
 ```bash
+configure
 set service dns forwarding listen-address 172.16.150.2 
-set service dns forwarding allow from 172.16.150.0/24 
+set service dns forwarding allow-from 172.16.150.0/24 
+commit 
+save
 ```
+<img width="644" height="148" alt="image" src="https://github.com/user-attachments/assets/ee27ef3a-5f70-460e-b223-4b7d672045be" />
