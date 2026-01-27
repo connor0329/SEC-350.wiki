@@ -96,9 +96,16 @@ sudo usermod -aG sudo connor
 ### LAN NAT Rule
 
 > [!NOTE] 
-Remember that NAT source rule for DMZ from Week 1? You need to do something similar for the LAN.  Also, make sure to add additional DNS forwarding entries to take in account the new listening address as well as the allowed ip addresses for the LAN.
+Remember that NAT source rule for DMZ from Week 1? You need to do something similar for the LAN make sure to add additional DNS forwarding entries to take in account the new listening address as well as the allowed ip addresses for the LAN.
 
 
+```bash
+configure 
+set nat source rule 10 description "NAT FROM DMZ to LAN"
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 172.16.150.0/24 
+set nat source rule 10 translation address masquerade
+```
 
 
 
