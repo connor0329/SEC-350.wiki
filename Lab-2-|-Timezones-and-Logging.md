@@ -62,6 +62,8 @@ Provide a screenshot that shows increased fidelity as well as timezone/offset in
 
 #### Deliverable 3
 
+Provide a screenshot similar to the one below that shows increased fidelity as well as timezone/offset information for log01
+
 <img width="476" height="54" alt="image" src="https://github.com/user-attachments/assets/1aa86819-7912-4c99-9040-4687f2198042" />
 
 
