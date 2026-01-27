@@ -218,6 +218,7 @@ Submit  a screenshot showing the tree structure of log01 /var/log/remote-syslog 
 
 * Create a few failed login attempts on fw01
 
+<img width="985" height="322" alt="image" src="https://github.com/user-attachments/assets/33b9b58e-54c9-481e-a6eb-0e0953fdd845" />
 
 
 
