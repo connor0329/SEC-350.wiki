@@ -123,7 +123,7 @@ save
 <img width="644" height="148" alt="image" src="https://github.com/user-attachments/assets/ee27ef3a-5f70-460e-b223-4b7d672045be" />
 
 
-## Deliverable 4
+### Deliverable 4
 
 Using a chrome remote desktop session on mgmt01, ssh into your log01's named user account
 
@@ -133,6 +133,8 @@ Using a chrome remote desktop session on mgmt01, ssh into your log01's named use
 
 > [!NOTE]
 Having all of our remote logs stuffed into log01's  /var/log/messages or /var/log/secure is not helpful. Remote logs should be segregated and ideally stored on reliable and redundant storage in a manner that supports dealing with discrete event types. We are going to store logs in a directory hierarchy in order to provide this organization.
+
+
 
 
 
