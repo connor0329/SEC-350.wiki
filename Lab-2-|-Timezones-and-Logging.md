@@ -71,6 +71,11 @@ Provide a screenshot similar to the one below that shows increased fidelity as w
 
 mgmt01 is an xubuntu system that will be used to simplify remote management, giving you the ability to copy/paste to your internal systems to include VyOS.
 
+### Make sure it's on the LAN
+
+<img width="458" height="174" alt="image" src="https://github.com/user-attachments/assets/3c68ffe5-fab8-4b47-8335-608a3f59f0af" />
+
+
 
 
 
