@@ -134,6 +134,31 @@ Using a chrome remote desktop session on mgmt01, ssh into your log01's named use
 > [!NOTE]
 Having all of our remote logs stuffed into log01's  /var/log/messages or /var/log/secure is not helpful. Remote logs should be segregated and ideally stored on reliable and redundant storage in a manner that supports dealing with discrete event types. We are going to store logs in a directory hierarchy in order to provide this organization.
 
+### Comment out the changes made from Week 1 in the /etc/rsyslog.conf file
+
+`sudo nano /etc/rsyslog.conf`
+
+<img width="434" height="161" alt="image" src="https://github.com/user-attachments/assets/c355184e-de79-47ad-931c-1f82c05db6be" />
+
+### Custom rsyslog Drop-in file 
+
+This configuration file (03-sec350.conf) will dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset, which in turn uses the dynamic template configuration called “DynFile”.
+
+```bash
+cd /etc/rsyslog.d
+sudo wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+systemctl restart rsyslog
+```
+
+### Testing the Configuration
+
+
+
+
+
+
+
+
 
 
 
