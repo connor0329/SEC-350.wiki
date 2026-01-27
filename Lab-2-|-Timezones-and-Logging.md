@@ -29,3 +29,6 @@ The following screenshot demonstrates what we are talking about.  Though the dat
 
 Provide a screenshot that shows increased fidelity as well as timezone/offset information on rw01.
 
+<img width="434" height="60" alt="image" src="https://github.com/user-attachments/assets/4dfecf4b-911c-4cf9-a9f0-5aa88aedd752" />
+
+
