@@ -22,5 +22,6 @@ The following screenshot demonstrates what we are talking about.  Though the dat
 * Comment out the above line in the rsyslog file 
 * By default, rsyslog does not use high precision timestamps
 
+`sudo systemctl restart rsyslog`
 
 
