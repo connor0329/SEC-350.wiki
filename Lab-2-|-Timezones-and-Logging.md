@@ -93,12 +93,12 @@ sudo usermod -aG sudo connor
 * Gateway and DNS are both 172.16.150.2
 
 
-### LAN NAT Rule and DNS Forwarding
+## LAN NAT Rule and DNS Forwarding on fw01
 
 > [!NOTE] 
 Remember that NAT source rule for DMZ from Week 1? You need to do something similar for the LAN make sure to add additional DNS forwarding entries to take in account the new listening address as well as the allowed ip addresses for the LAN.
 
-#### NAT Rule
+### NAT Rule
 
 ```bash
 configure 
@@ -109,5 +109,9 @@ set nat source rule 10 translation address masquerade
 ```
 
 
-#### DNS Forwarding 
+### DNS Forwarding 
+
+```bash
+set service dns forwarding listen-address 172.16.150.2 
+set service dns forwarding allow from 172.16.150.0/24 
 ```
