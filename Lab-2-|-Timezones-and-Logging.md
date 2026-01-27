@@ -1,2 +1,7 @@
 # Lab
 
+This lab sets up a centralized logging system with proper timestamp formatting. We start by configuring rsyslog on RW01, Web01, and Log01 to include timezone information and more precise timestamps in log entries. Next, we deploy a management system (mgmt01) on the LAN and install Chrome Remote Desktop for easier remote access. We then create a custom rsyslog configuration file on the log server that automatically organizes incoming logs by hostname, date, and process name. The second half of the lab involves forwarding authentication events from Web01 and FW01 to our log server, allowing us to track login attempts and authentication failures in one place. Along the way, we configure necessary network settings like NAT rules and DNS forwarding, and document procedures for password changes, SSH key authentication, and VyOS syslog configuration.
+
+## Timezones 
+
+**Note:** You will see very quickly that none of your systems record the timezone within the syslog entry.  Without this data, it is challenging to develop a cohesive timeline for events that span multiple log sources and multiple time zones. We are going to fix this.
