@@ -161,7 +161,9 @@ systemctl restart rsyslog
 <img width="514" height="112" alt="image" src="https://github.com/user-attachments/assets/d67f65af-5170-4739-aa39-5cdf748e36e0" />
 <img width="588" height="30" alt="image" src="https://github.com/user-attachments/assets/39357f7a-e94d-4db9-964b-e5a1e851e46e" />
 
+* Above is Deliverable 5 
 
+## Logging 
 
 
 
