@@ -7,5 +7,9 @@ This lab sets up a centralized logging system with proper timestamp formatting. 
 > [!NOTE]
 > You will see very quickly that none of your systems record the timezone within the syslog entry.  Without this data, it is challenging to develop a cohesive timeline for events that span multiple log sources and multiple time zones. We are going to fix this.
 
+The following screenshot demonstrates what we are talking about.  Though the date is set for EST, the specific log entry that may or may not be forwarded to a log server has no indication of the timezone or the year.
+
+<img width="434" height="84" alt="image" src="https://github.com/user-attachments/assets/855c54e4-2288-4fb3-9ee6-c055adaf389a" />
+
 ### rw01
 
