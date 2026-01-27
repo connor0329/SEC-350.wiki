@@ -25,3 +25,7 @@ The following screenshot demonstrates what we are talking about.  Though the dat
 `sudo systemctl restart rsyslog`
 
 
+#### Deliverable 1 
+
+Provide a screenshot that shows increased fidelity as well as timezone/offset information on rw01.
+
