@@ -201,6 +201,8 @@ Login to log01 via mgmt01, Take a screenshot showing the failed login from your 
 
 ### fw01
 
+> [!NOTE]
+We are going to adjust the VyOS configuration to send authentication messages from fw01 to log01.  Note, VyOS does produce a ton of seemingly innocuous authentication messages which we are going to have to deal with at some point.
 
 
 
