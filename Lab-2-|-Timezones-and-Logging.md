@@ -192,14 +192,14 @@ SSH into web01 from rw01, & make sure you type the wrong password at least once.
 <img width="983" height="88" alt="image" src="https://github.com/user-attachments/assets/abe1ebd6-299b-4100-b983-a1efd8fb74a7" />
 
 
-### Deliverable 6 
+#### Deliverable 6 
 
 Login to log01 via mgmt01, Take a screenshot showing the failed login from your mgmt01 linux system
 
 <img width="938" height="256" alt="image" src="https://github.com/user-attachments/assets/976a533d-4630-480b-a91b-ba19a35e4608" />
 
 
-
+### fw01
 
 
 
