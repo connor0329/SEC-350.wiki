@@ -50,7 +50,13 @@ Provide a screenshot that shows increased fidelity as well as timezone/offset in
 
 <img width="499" height="41" alt="image" src="https://github.com/user-attachments/assets/88f665e7-6383-44c5-b74d-322ef9e05171" />
 
-###
+### log01
+
+#### Edit the main rsyslog.conf file
+
+`sudo nano /etc/rsyslog.conf`
+
+
 
 
 
