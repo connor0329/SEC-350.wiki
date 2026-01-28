@@ -199,7 +199,7 @@ Login to log01 via mgmt01, Take a screenshot showing the failed login from your 
 <img width="938" height="256" alt="image" src="https://github.com/user-attachments/assets/976a533d-4630-480b-a91b-ba19a35e4608" />
 
 
-#### fw01
+### fw01
 
 > [!NOTE]
 We are going to adjust the VyOS configuration to send authentication messages from fw01 to log01.  Note, VyOS does produce a ton of seemingly innocuous authentication messages which we are going to have to deal with at some point.
@@ -212,7 +212,7 @@ commit
 save
 ```
 
-#### Deliverable 7
+### Deliverable 7
 
 Submit  a screenshot showing the tree structure of log01 /var/log/remote-syslog directory as well as the contents of a failed login message from fw01.
 
