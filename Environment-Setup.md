@@ -1,6 +1,6 @@
 # Lab
 
-<img width="709" height="392" alt="image" src="https://github.com/user-attachments/assets/df31e31b-d516-4647-a44d-7770664cea05" />
+<img width="724" height="443" alt="image" src="https://github.com/user-attachments/assets/44a2fc07-f898-49ac-a21a-394a3735c89b" />
 
 ## rw01 Config
 
