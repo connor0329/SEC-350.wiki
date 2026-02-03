@@ -29,13 +29,13 @@ This lab expands the network architecture by adding a dedicated management segme
 
 ## Create a source rule 30 for NAT FROM MGMT to WAN
 
+We're adding a new management network (172.16.200.0/28) that sits behind fw-mgmt, which connects to fw01's LAN interface. NAT rule 30 is needed so that MGMT network traffic can reach the internet
 
 ### NAT 
 
-
 ```bash
 configure 
-set nat source rule 30 description "NAT FROM MGMT to LAN"
+set nat source rule 30 description "NAT FROM MGMT to WAN"
 set nat source rule 30 outbound-interface name 'eth0'
 set nat source rule 30 source address 172.16.200.0/28 
 set nat source rule 30 translation address masquerade
@@ -59,5 +59,10 @@ save
 
 In the previous weeks, we only had the `mgmt01` box on the LAN. Now we are adding the Management Firewall to separate the main LAN production network from the systems used by administrators to manage this network (MGMT). This is useful because if an attacker compromises a regular workstation on the LAN, the management firewall prevents them from directly accessing the administrative tools and servers that control the entire network.
 
+### Add the LAN and MGMT interface 
+
+<img width="412" height="155" alt="image" src="https://github.com/user-attachments/assets/a9d7168b-fc4c-4746-b96e-31d1598fb00e" />
+
+<img width="433" height="150" alt="image" src="https://github.com/user-attachments/assets/5d080229-526e-4610-af18-acc4b1b9ae25" />
 
 
