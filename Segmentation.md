@@ -17,7 +17,13 @@ This lab expands the network architecture by adding a dedicated management segme
 
 ### Hostname 
 
-* Right click Window > System > Rename this PC > wks01-connor > Restart
+* Right click Windows > System > Rename this PC > wks01-connor > Restart
 
 ### Network Config 
+
+* Control Panel > Network and Internet > Network and Sharing Center > Ethernet > Properties > IPv4 > Properties 
+   * IP Address: 172.16.150.50
+   * Subnet Mask: 255.255.255.0
+   * Gateway: 172.16.150.2
+   * DNS: 172.16.150.2
 
