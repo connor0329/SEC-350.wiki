@@ -27,3 +27,29 @@ This lab expands the network architecture by adding a dedicated management segme
    * Gateway: 172.16.150.2
    * DNS: 172.16.150.2
 
+## Create a source rule 30 for NAT FROM MGMT to WAN
+
+
+### NAT 
+
+
+```bash
+configure 
+set nat source rule 20 description "NAT FROM MGMT to LAN"
+set nat source rule 20 outbound-interface name 'eth0'
+set nat source rule 20 source address 172.16.200.0/28 
+set nat source rule 20 translation address masquerade
+commit 
+save
+```
+
+### DNS Forwarding 
+
+```bash
+configure
+set service dns forwarding listen-address 172.16.200.2 
+set service dns forwarding allow-from 172.16.200.0/28 
+commit 
+save
+```
+
