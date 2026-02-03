@@ -84,7 +84,7 @@ Note that the MGMT’s SEC350-LAN Interface is on 172.16.150.3 (.2 is already us
 configure
 set interfaces ethernet eth0 description SEC350-LAN
 set interfaces ethernet eth1 description SEC350-MGMT
-set interfaces ethernet eth0 address 172.15.150.3/24
+set interfaces ethernet eth0 address 172.16.150.3/24
 set interfaces ethernet eth1 address 172.16.200.2/28
 commit 
 save
