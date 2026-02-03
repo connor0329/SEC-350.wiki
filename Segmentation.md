@@ -93,3 +93,22 @@ save
 <img width="1168" height="309" alt="image" src="https://github.com/user-attachments/assets/d779e5ac-8798-432b-9a29-5766b35f9faf" />
 
 
+### Gateway and DNS 
+
+Set the following:
+
+* gateway next-hop (static route)
+* name server to your FW01’s LAN interface address 
+* set dns forwarding such that requests are allowed from your management subnet and management interface
+
+
+```bash
+configure 
+
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+set system name-server 172.16.150.2
+
+set service dns forwarding listen-address 172.16.200.2
+set service dns forwarding allow-from 172.16.200.2
+set service dns forwarding system
+```
