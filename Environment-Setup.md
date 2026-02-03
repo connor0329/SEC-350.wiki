@@ -1,5 +1,7 @@
 # Lab
 
+<img width="580" height="392" alt="image" src="https://github.com/user-attachments/assets/57d80716-b00e-44d2-ab42-f9ed3957d020" />
+
 ## rw01 Config
 
 **Linux system based upon Ubuntu (xubuntu) that will be used to test your firewall defenses**
