@@ -35,13 +35,14 @@ This lab expands the network architecture by adding a dedicated management segme
 
 ```bash
 configure 
-set nat source rule 20 description "NAT FROM MGMT to LAN"
-set nat source rule 20 outbound-interface name 'eth0'
-set nat source rule 20 source address 172.16.200.0/28 
-set nat source rule 20 translation address masquerade
+set nat source rule 30 description "NAT FROM MGMT to LAN"
+set nat source rule 30 outbound-interface name 'eth0'
+set nat source rule 30 source address 172.16.200.0/28 
+set nat source rule 30 translation address masquerade
 commit 
 save
 ```
+<img width="614" height="307" alt="image" src="https://github.com/user-attachments/assets/7973e49b-8496-4440-b23b-591b7bd6b049" />
 
 ### DNS Forwarding 
 
@@ -52,4 +53,5 @@ set service dns forwarding allow-from 172.16.200.0/28
 commit 
 save
 ```
+<img width="673" height="208" alt="image" src="https://github.com/user-attachments/assets/81aa1ed3-b9d3-41bb-be7a-d3321efefd75" />
 
