@@ -2,4 +2,4 @@
 [[Environment Setup]]
 
 # Week 2 
-[[TimeZones and Logging]]
+[[Timezones and Logging]]
