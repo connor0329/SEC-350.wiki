@@ -128,3 +128,19 @@ mgmt02 is a Windows server on the management segment, and uses the management se
 ### Named User and Hostname
 
 Refer to [wks01-setup](#wks01-config)
+
+### Network Config 
+
+* IP Address: 172.16.200.11
+* Subnet Mask: 255.255.255.240
+* Gateway: 172.16.200.2
+* DNS: 172.16.200.2
+
+##  RIP on FW1 and FW-MGMT
+
+> [!NOTE]
+Rather than double NAT from MGMT to LAN and LAN to WAN we will implement RIP which will greatly simplify the routing from MGMT to LAN.  It will also increase our visibility for sensors outside of the MGMT network.
+
+RIP (Routing Information Protocol) is a way for routers to automatically tell each other what networks they're connected to, so they can build routing tables without you manually configuring every route
+
+**We are going to configure fw1 and fw-mgmt in such a way that they know of each other's attached networks**
