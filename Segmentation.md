@@ -55,3 +55,9 @@ save
 ```
 <img width="673" height="208" alt="image" src="https://github.com/user-attachments/assets/81aa1ed3-b9d3-41bb-be7a-d3321efefd75" />
 
+## Configure fw-mgmt
+
+In the previous weeks, we only had the `mgmt01` box on the LAN. Now we are adding the Management Firewall to separate the main LAN production network from the systems used by administrators to manage this network (MGMT). This is useful because if an attacker compromises a regular workstation on the LAN, the management firewall prevents them from directly accessing the administrative tools and servers that control the entire network.
+
+
+
