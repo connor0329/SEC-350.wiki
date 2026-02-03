@@ -76,12 +76,21 @@ exit
 
 ### Set a Description and IP Address for each Interface (eth0, eth1)
 
+> [!NOTE]
+Note that the MGMT’s SEC350-LAN Interface is on 172.16.150.3 (.2 is already used by FW01’s LAN interface)
+
+
 ```bash
 configure
 set interfaces ethernet eth0 description SEC350-LAN
-set interfaces ethernet eth1 description SAVANNAH-DMZ
+set interfaces ethernet eth1 description SEC350-MGMT
 set interfaces ethernet eth0 address 172.15.150.3/24
 set interfaces ethernet eth1 address 172.16.200.2/28
 commit 
 save
 ```
+
+<img width="1174" height="311" alt="image" src="https://github.com/user-attachments/assets/38101dc5-1c43-41cb-8a74-c9f98414f817" />
+
+
+
