@@ -90,7 +90,6 @@ commit
 save
 ```
 
-<img width="1174" height="311" alt="image" src="https://github.com/user-attachments/assets/38101dc5-1c43-41cb-8a74-c9f98414f817" />
-
+<img width="1168" height="309" alt="image" src="https://github.com/user-attachments/assets/d779e5ac-8798-432b-9a29-5766b35f9faf" />
 
 
