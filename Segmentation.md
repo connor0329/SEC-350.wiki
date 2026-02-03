@@ -65,4 +65,23 @@ In the previous weeks, we only had the `mgmt01` box on the LAN. Now we are addin
 
 <img width="433" height="150" alt="image" src="https://github.com/user-attachments/assets/5d080229-526e-4610-af18-acc4b1b9ae25" />
 
+### Hostname 
+```bash
+configure
+set system host-name fw-mgmt-connor
+commit 
+save
+exit
+```
 
+### Set a Description and IP Address for each Interface (eth0, eth1)
+
+```bash
+configure
+set interfaces ethernet eth0 description SEC350-LAN
+set interfaces ethernet eth1 description SAVANNAH-DMZ
+set interfaces ethernet eth0 address 172.15.150.3/24
+set interfaces ethernet eth1 address 172.16.200.2/28
+commit 
+save
+```
