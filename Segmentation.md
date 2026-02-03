@@ -121,6 +121,9 @@ save
 
 mgmt02 is a Windows server on the management segment, and uses the management segment’s interface for GW and DNS
 
+### Make sure its on MGMT
+
+<img width="445" height="160" alt="image" src="https://github.com/user-attachments/assets/5a35ba9b-a727-4b0a-a022-7d971a1a3033" />
 
 ### Named User and Hostname
 
