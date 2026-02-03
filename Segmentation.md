@@ -105,10 +105,23 @@ Set the following:
 ```bash
 configure 
 
-set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2 
+
 set system name-server 172.16.150.2
 
 set service dns forwarding listen-address 172.16.200.2
 set service dns forwarding allow-from 172.16.200.2
 set service dns forwarding system
+
+commit
+save
 ```
+
+## Configure mgmt02
+
+mgmt02 is a Windows server on the management segment, and uses the management segment’s interface for GW and DNS
+
+
+### Named User and Hostname
+
+Refer to [wks01-setup](#wks01-config)
