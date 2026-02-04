@@ -170,3 +170,5 @@ save
 <img width="577" height="128" alt="image" src="https://github.com/user-attachments/assets/1ed4ed96-1468-4098-9dcf-70de5c008d5d" />
 
 
+## Wazuh Config
+
