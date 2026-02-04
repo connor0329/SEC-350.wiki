@@ -36,7 +36,7 @@ VyOS configuration is very similar to Cisco.  Changes are made to the running co
 
 ```bash 
 configure
-set system host-name fw01-savannah
+set system host-name fw01-connor
 commit 
 save
 exit
@@ -47,8 +47,8 @@ exit
 ```bash
 configure
 set interfaces ethernet eth0 description SEC350-WAN
-set interfaces ethernet eth1 description SAVANNAH-DMZ
-set interfaces ethernet eth2 description SAVANNAH-LAN
+set interfaces ethernet eth1 description CONNOR-DMZ
+set interfaces ethernet eth2 description CONNOR-LAN
 set interfaces ethernet eth0 address 10.0.17.113/24
 set interfaces ethernet eth1 address 172.16.50.2/29
 set interfaces ethernet eth2 address 172.16.150.2/24
