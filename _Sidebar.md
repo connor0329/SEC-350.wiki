@@ -3,3 +3,6 @@
 
 # Week 2 
 [[Timezones and Logging]]
+
+# Week 3
+[[Segmentation]]
