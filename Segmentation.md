@@ -197,6 +197,8 @@ sudo usermod -aG sudo connor
 
 Netplan is Ubuntu's network configuration tool that uses YAML files (like `/etc/netplan/50-cloud-init.yaml`) to set up network interfaces, IP addresses, gateways, and DNS settings
 
+[Netplan Documentation](https://netplan.readthedocs.io/en/stable/howto/)
+
 ```bash
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
