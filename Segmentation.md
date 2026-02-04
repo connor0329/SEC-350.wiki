@@ -170,5 +170,35 @@ save
 <img width="577" height="128" alt="image" src="https://github.com/user-attachments/assets/1ed4ed96-1468-4098-9dcf-70de5c008d5d" />
 
 
-## Wazuh Config
+## Wazuh Box Config
+
+Wazuh is a security monitoring platform that collects logs and security events from systems across your network, analyzes them for threats or suspicious activity, and presents everything in a dashboard. It's replacing the old log server but adds threat detection and security analysis on top of basic log collection.
+
+[Wazuh Documentation](#https://documentation.wazuh.com/current/getting-started/index.html)
+
+**Wazuh is being ran on an ubuntu box so some configs may be different from typical**
+
+### Hostname 
+
+```bash
+sudo hostnamectl set-hostname wazuh-connor
+```
+
+### Sudo User
+
+```bash
+sudo adduser connor
+sudo passwd connor
+sudo usermod -aG sudo connor
+```
+
+
+### Network Config 
+
+Netplan is Ubuntu's network configuration tool that uses YAML files (like `/etc/netplan/50-cloud-init.yaml`) to set up network interfaces, IP addresses, gateways, and DNS settings
+
+```bash
+sudo nano /etc/netplan/50-cloud-init.yaml
+```
+
 
