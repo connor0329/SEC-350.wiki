@@ -178,6 +178,11 @@ Wazuh is a security monitoring platform that collects logs and security events f
 
 **Wazuh is being ran on an ubuntu box so some configs may be different from typical**
 
+### Make sure its on the MGMT interface
+
+<img width="440" height="160" alt="image" src="https://github.com/user-attachments/assets/a2d450ec-3621-44b1-b1e3-5077a413b4e8" />
+
+
 ### Hostname 
 
 ```bash
@@ -201,6 +206,33 @@ Netplan is Ubuntu's network configuration tool that uses YAML files (like `/etc/
 
 ```bash
 sudo nano /etc/netplan/50-cloud-init.yaml
+```
+
+<img width="572" height="272" alt="image" src="https://github.com/user-attachments/assets/b7f3db16-3a30-4f8c-a8a3-19a572f8d42d" />
+
+```bash
+sudo netplan apply
+```
+
+## Update Client Logging Configs
+
+> [!NOTE]
+fw01 and web01 have stale syslog configurations because log01 is decommissioned.  Remove those log forwarding messages from the Vyos syslog configuration and the web01 client configuration.  In the near future, Wazuh agents will forward specific messages (instead of all of them).
+
+### On web01, remove your rsyslog dropin configuration from /etc/rsyslog.d
+
+```bash
+cd /etc/rsyslog.d
+rm -f sec350.conf
+```
+
+### On fw1, delete syslog host 172.16.50.5 setting from configuration
+
+```bash
+configure
+delete system syslog remote 172.16.50.5
+commit
+save
 ```
 
 
