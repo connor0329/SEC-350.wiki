@@ -170,16 +170,5 @@ save
 <img width="577" height="128" alt="image" src="https://github.com/user-attachments/assets/1ed4ed96-1468-4098-9dcf-70de5c008d5d" />
 
 
-## Configure NAT and DNS Forwarding for fw-mgmt
-
-```bash
-set nat source rule 30 description "NAT FROM MGMT to LAN"
-set nat source rule 30 outbound-interface eth0
-set nat source rule 30 source address 172.16.200.0/28
-set nat source rule 30 translation address masquerade
-set service dns forwarding allow-from 172.16.200.0/28
-
-```
-
 ## Wazuh Config
 
