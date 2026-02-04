@@ -136,11 +136,37 @@ Refer to [wks01-setup](#wks01-config)
 * Gateway: 172.16.200.2
 * DNS: 172.16.200.2
 
-##  RIP on FW1 and FW-MGMT
+##  RIP on FW01 and FW-MGMT
 
 > [!NOTE]
 Rather than double NAT from MGMT to LAN and LAN to WAN we will implement RIP which will greatly simplify the routing from MGMT to LAN.  It will also increase our visibility for sensors outside of the MGMT network.
 
 RIP (Routing Information Protocol) is a way for routers to automatically tell each other what networks they're connected to, so they can build routing tables without you manually configuring every route
 
-**We are going to configure fw1 and fw-mgmt in such a way that they know of each other's attached networks**
+**We are going to configure fw01 and fw-mgmt in such a way that they know of each other's attached networks**
+
+### fw01
+
+Enable RIP on eth2(LAN) and advertise the DMZ Network
+
+```bash
+configure
+set protocols rip interface eth2
+set protocols rip network 172.16.50.0/29
+commit
+save 
+```
+<img width="537" height="126" alt="image" src="https://github.com/user-attachments/assets/6742036b-7406-41e4-a962-ee35a903b33a" />
+
+### fw-mgmt
+
+```bash
+configure
+set protocols rip interface eth0
+set protocols rip network 172.16.200.0/28
+commit
+save 
+```
+<img width="577" height="128" alt="image" src="https://github.com/user-attachments/assets/1ed4ed96-1468-4098-9dcf-70de5c008d5d" />
+
+
