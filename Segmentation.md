@@ -174,7 +174,7 @@ save
 
 Wazuh is a security monitoring platform that collects logs and security events from systems across your network, analyzes them for threats or suspicious activity, and presents everything in a dashboard. It's replacing the old log server but adds threat detection and security analysis on top of basic log collection.
 
-[Wazuh Documentation] (https://documentation.wazuh.com/current/getting-started/index.html)
+[Wazuh Documentation](https://documentation.wazuh.com/current/getting-started/index.html)
 
 **Wazuh is being ran on an ubuntu box so some configs may be different from typical**
 
