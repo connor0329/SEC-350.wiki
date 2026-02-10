@@ -32,4 +32,15 @@ A Wazuh agent is a lightweight program installed on a system that monitors secur
 
 <img width="776" height="245" alt="image" src="https://github.com/user-attachments/assets/8621908d-505a-471a-9568-0f22ba2191eb" />
 
-### Create 
+### Deploy an Agent
+
+<img width="686" height="299" alt="image" src="https://github.com/user-attachments/assets/10d80442-3e54-4e81-b441-748df0f699ef" />
+
+#### Configurations
+
+<img width="496" height="414" alt="image" src="https://github.com/user-attachments/assets/cd295cc1-65c4-4c00-8bd9-c7fb29e32b9d" />
+ 
+### Agent Install on web01
+
+<img width="592" height="360" alt="image" src="https://github.com/user-attachments/assets/9df22e37-794f-45c9-9d59-4e3c1a1871d9" />
+
