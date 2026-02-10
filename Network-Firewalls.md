@@ -4,6 +4,54 @@ This lab implements proper firewall rules on both fw01 and fw-mgmt to control tr
 
 ## Configuring fw01
 
-### Create a link firewall zones to interfaces (eth0, eth1, eth2)
+### Create and link firewall zones to interfaces (eth0, eth1, eth2)
 
-Firewall zones are groups that you assign to network interfaces (like WAN zone on eth0, DMZ zone on eth1, LAN zone on eth2), which lets you apply different security rules based on where traffic is coming from and where it's going. We're using zones to create specific firewall rules between each pair of networks (like WAN-to-DMZ, LAN-to-MGMT) so traffic from less trusted zones gets heavily restricted while traffic from trusted zones gets more access.
+Firewall zones are groups that you assign to network interfaces (like WAN zone on eth0, DMZ zone on eth1, LAN zone on eth2), which lets you apply different security rules based on where traffic is coming from and where it's going. 
+
+```bash
+set firewall zone WAN
+set firewall zone DMZ
+set firewall zone LAN
+set firewall zone WAN member interface eth0
+set firewall zone DMZ member interface eth1
+set firewall zone LAN member interface eth2
+commit save
+```
+
+### Create default drop and log rules (Firewalls)
+
+Default drop rules block all traffic between zones unless you've specifically created a rule to allow it, and default log rules write a message to the log file every time traffic gets blocked so you can see what's being denied and troubleshoot connection issues.
+
+```bash
+set firewall ipv4 name WAN-to-DMZ default-action drop
+set firewall ipv4 name DMZ-to-WAN default-action drop
+set firewall ipv4 name WAN-to-DMZ default-log 
+set firewall ipv4 name DMZ-to-WAN default-log
+commit save
+```
+
+### Assigning the Firewalls (drop and log rules) to the Zones
+
+```bash
+set firewall zone WAN from DMZ firewall name DMZ-to-WAN 
+set firewall zone DMZ from WAN firewall name WAN-to-DMZ 
+commit
+save
+```
+
+## Attempt to Connect to web01 via rw01 with these new firewall rules 
+
+<img width="350" height="68" alt="image" src="https://github.com/user-attachments/assets/7bbd2ca4-6f20-4662-9a70-e3f24b872076" />
+
+Should fail with these new rules
+
+### Tail the firewall logs on fw01 to evaluate the failed connection
+
+<img width="1108" height="122" alt="image" src="https://github.com/user-attachments/assets/9a4b89f3-be48-4ff3-bf4a-3085ba9cd8a3" />
+
+There is lots of good troubleshooting data here! This screenshot indicates:
+* That the default drop rule for WAN-TO-DMZ via eth0 was invoked
+* The source ip is rw01 (10.0.17.18)
+* The destination ip is web01 (172.16.50.3)
+* The protocol is ICMP 
+
