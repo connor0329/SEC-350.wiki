@@ -89,4 +89,100 @@ commit save
 
 We are going to continue our firewalling by creating default firewalls for LAN and DMZ and link them to zone policies
 
+### Create default drop and log rules (Firewalls)
+
+```bash
+set firewall ipv4 name DMZ-to-LAN default-action drop
+set firewall ipv4 name LAN-to-DMZ default-action drop
+set firewall ipv4 name DMZ-to-LAN default-log 
+set firewall ipv4 name LAN-to-DMZ default-log
+commit save
+```
+
+### Assigning the Firewalls (drop and log rules) to the Zones
+
+```bash
+set firewall zone LAN from DMZ firewall name DMZ-to-LAN 
+set firewall zone DMZ from LAN firewall name LAN-to-DMZ 
+commit save
+```
+
+## Allow Wazuh Agent Communication
+
+Right now we have firewalls whose only rules are to drop everything (except port 80 to web01 from the WAN).The Wazuh server expects clients to connect to it via tcp/1514 and tcp/1515. We need to make sure the Wazuh agent (on web01 in the DMZ) can communicate with the Wazuh Server (in the LAN) 
+
+### Allow port 1514, and 1515 traffic from the DMZ to LAN
+
+```bash
+set firewall ipv4 name DMZ-to-LAN rule 10 action accept
+set firewall ipv4 name DMZ-to-LAN rule 10 description "Allow Wazuh agent to Server"
+set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514,1515
+set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp 
+commit save
+```
+
+### Allow established Wazuh traffic back
+
+```bash
+set firewall ipv4 name LAN-to-DMZ rule 1 action accept 
+set firewall ipv4 name LAN-to-DMZ rule 1 description "LAN back out to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 1 state established
+commit save
+```
+
+## Configure LAN-TO-WAN and WAN-to-LAN Firewalls
+
+Create a default LAN to WAN firewall and associate it with the appropriate zone policy.  This firewall will have only one rule allowing LAN clients to initiate WAN connections.
+
+### LAN-to-WAN
+
+#### Create default drop and log rules (Firewalls)
+
+```bash
+set firewall ipv4 name LAN-to-WAN default-action drop
+set firewall ipv4 name LAN-to-WAN default-log 
+commit save
+```
+
+#### Assigning the Firewalls (drop and log rules) to the Zones
+
+```bash
+set firewall zone WAN from LAN firewall name LAN-to-WAN
+commit save 
+```
+
+#### Assign just a Rule 1 with the action "accept"
+
+```bash
+set firewall ipv4 name LAN-to-WAN rule 1 action accept
+commit save
+```
+
+### WAN-to-LAN
+
+#### Create default drop and log rules (Firewalls)
+
+```bash
+set firewall ipv4 name WAN-to-LAN default-action drop
+set firewall ipv4 name WAN-to-LAN default-log 
+commit save
+```
+
+#### Assigning the Firewalls (drop and log rules) to the Zones
+
+```bash
+set firewall zone LAN from WAN firewall name WAN-to-LAN
+commit save
+```
+
+#### Allow established WAN traffic back
+
+```bash
+set firewall ipv4 name WAN-to-LAN rule 1 action accept
+set firewall ipv4 name WAN-to-LAN rule 1 Description "WAN back to LAN"
+set firewall ipv4 name WAN-to-LAN rule 1 state established
+```
+
+## Configure LAN to DMZ Firewall
 
