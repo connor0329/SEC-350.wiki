@@ -76,3 +76,17 @@ commit save
 This time the failure is due to another firewall.  The communication was stopped on the way back out, not on the way in.  We need to explicitly tell the **DMZ-TO-WAN firewall to allow established connections initiated from the WAN back out again**
 
 
+### Allow connections initiated from the WAN back out 
+
+```bash
+set firewall ipv4 name DMZ-to-WAN rule 1 action accept 
+set firewall ipv4 name DMZ-to-WAN rule 1 description "DMZ back out to WAN"
+set firewall ipv4 name DMZ-to-WAN rule 1 state established
+commit save
+```
+
+## DMZ and LAN Traffic Firewalls
+
+We are going to continue our firewalling by creating default firewalls for LAN and DMZ and link them to zone policies
+
+
