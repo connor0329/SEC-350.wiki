@@ -42,5 +42,12 @@ A Wazuh agent is a lightweight program installed on a system that monitors secur
  
 ### Agent Install on web01
 
+**Prerequisite, install chkconfig**
+
+```bash
+sudo yum install chkconfig
+```
+
 <img width="592" height="360" alt="image" src="https://github.com/user-attachments/assets/9df22e37-794f-45c9-9d59-4e3c1a1871d9" />
+
 
