@@ -22,4 +22,14 @@ Password: <a longish random password>  Make note of this!
 
 <img width="802" height="579" alt="image" src="https://github.com/user-attachments/assets/f3703f1a-05f7-4fdc-ae8f-61ec0253e1a1" />
 
+## Wazuh/OSSEC Agent on web01
 
+A Wazuh agent is a lightweight program installed on a system that monitors security events, file changes, and system activity on that specific machine, then sends the relevant information to the Wazuh server for analysis. It's more efficient than syslog because it filters and processes data locally before forwarding it, so the server only gets important security information instead of every single log entry.
+
+### Create a new group called linux
+
+<img width="527" height="321" alt="image" src="https://github.com/user-attachments/assets/6a22a979-17b6-4886-9bed-d0a34cc563e0" />
+
+<img width="776" height="245" alt="image" src="https://github.com/user-attachments/assets/8621908d-505a-471a-9568-0f22ba2191eb" />
+
+### Create 
