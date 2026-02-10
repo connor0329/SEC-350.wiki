@@ -182,7 +182,32 @@ commit save
 set firewall ipv4 name WAN-to-LAN rule 1 action accept
 set firewall ipv4 name WAN-to-LAN rule 1 Description "WAN back to LAN"
 set firewall ipv4 name WAN-to-LAN rule 1 state established
+commit save
 ```
 
 ## Configure LAN to DMZ Firewall
+
+Create firewall rules on LAN-TO-DMZ that allow 
+
+* Port 80/tcp from LAN to web01 (172.16.50.3)
+* Port 22/tcp from mgmt01 (172.16.150.10) to the DMZ
+
+
+### Firewall rule that allows Port 80/tcp from LAN to web01
+
+```bash
+set firewall ipv4 name LAN-to-DMZ rule 10 action accept 
+set firewall ipv4 name LAN-to-DMZ rule 10 description "Allow HTTP from LAN to web01"
+set firewall ipv4 name LAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall ipv4 name LAN-to-DMZ rule 10 destination port 80
+set firewall ipv4 name LAN-to-DMZ rule 10 protocol tcp
+commit save
+```
+
+### Firewall rule that allows Port 22/tcp from mgmt01 to DMZ 
+
+```bash
+set firewall ipv4 name LAN-to-DMZ rule 20 action accept 
+set firewall ipv4 name LAN-to-DMZ rule 20 
+```
 
