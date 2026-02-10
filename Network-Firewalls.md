@@ -71,6 +71,8 @@ commit save
 ### Try to connect via http on rw01 to web01
 
 <img width="330" height="51" alt="image" src="https://github.com/user-attachments/assets/ba24737c-8dff-439e-aa13-be6934a689ab" />   
+  
+***
 
 This time the failure is due to another firewall.  The communication was stopped on the way back out, not on the way in.  We need to explicitly tell the **DMZ-TO-WAN firewall to allow established connections initiated from the WAN back out again**
 
