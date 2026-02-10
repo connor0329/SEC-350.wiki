@@ -6,3 +6,7 @@
 
 # Week 3
 [[Segmentation]]
+
+# Week 4 
+[[Wazuh]]
+[[]]
