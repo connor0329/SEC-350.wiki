@@ -15,3 +15,11 @@ Takes a while for the wazuh install + setup. Near the end,  you should see somet
 “You can access the web interface https://<wazuh-dashboard-ip> 
 User: admin 
 Password: <a longish random password>  Make note of this!
+
+<img width="638" height="50" alt="image" src="https://github.com/user-attachments/assets/f4d9dbda-e0f6-43f7-92cb-4187a4b9ec8a" />
+
+### Wazuh Dashboard Access via mgmt01
+
+
+
+
