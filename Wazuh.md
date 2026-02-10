@@ -20,6 +20,6 @@ Password: <a longish random password>  Make note of this!
 
 ### Wazuh Dashboard Access via mgmt01
 
-
+<img width="802" height="579" alt="image" src="https://github.com/user-attachments/assets/f3703f1a-05f7-4fdc-ae8f-61ec0253e1a1" />
 
 
