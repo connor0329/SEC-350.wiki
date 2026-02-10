@@ -7,5 +7,11 @@ This lab sets up Wazuh as a modern replacement for the old syslog server that wa
 For a single node installation on [wazuh](https://documentation.wazuh.com/current/quickstart.html), run the following command on your Wazuh server
 
 ```bash
-
+curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i
 ```
+
+> [!NOTE]
+Takes a while for the wazuh install + setup. Near the end,  you should see something like:
+“You can access the web interface https://<wazuh-dashboard-ip> 
+User: admin 
+Password: <a longish random password>  Make note of this!
