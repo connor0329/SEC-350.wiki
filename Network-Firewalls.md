@@ -55,3 +55,23 @@ There is lots of good troubleshooting data here! This screenshot indicates:
 * The destination ip is web01 (172.16.50.3)
 * The protocol is ICMP 
 
+## Allow HTTP Inbound on fw01
+
+Allow http traffic from the WAN to the DMZ based web01 (172.16.50.3)
+
+```bash
+set firewall ipv4 name WAN-to-DMZ rule 10 action accept
+set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
+set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80
+set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp 
+commit save
+```
+
+### Try to connect via http on rw01 to web01
+
+<img width="330" height="51" alt="image" src="https://github.com/user-attachments/assets/ba24737c-8dff-439e-aa13-be6934a689ab" />
+
+This time the failure is due to another firewall.  The communication was stopped on the way back out, not on the way in.  We need to explicitly tell the **DMZ-TO-WAN firewall to allow established connections initiated from the WAN back out again**
+
+
