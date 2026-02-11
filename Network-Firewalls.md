@@ -225,7 +225,104 @@ set firewall ipv4 name DMZ-to-LAN rule 1 state established
 commit save
 ```
 
+## Configure fw-mgmt
 
+### Create and link firewall zones to interfaces (eth0, eth1) 
 
+```bash
+set firewall zone LAN
+set firewall zone MGMT
+set firewall zone LAN member interface eth0
+set firewall zone MGMT member interface eth1
+commit save
+```
+
+### Create default drop and log rules (Firewalls)
+
+```bash
+set firewall ipv4 name LAN-to-MGMT default-action drop
+set firewall ipv4 name MGMT-to-LAN default-action drop
+set firewall ipv4 name LAN-to-MGMT default-log
+set firewall ipv4 name MGMT-to-LAN default-log
+commit save
+```
+
+### Assigning the Firewalls (drop and log rules) to the Zones
+
+```bash
+set firewall zone MGMT from LAN firewall name LAN-to-MGMT
+set firewall zone LAN from MGMT firewall name MGMT-to-LAN
+commit save
+```
+
+## LAN to MGMT
+
+Create a LAN-to-MGMT firewall that:
+
+* Allows 1514,1515/tcp from LAN to wazuh
+* Allows 443/tcp from mgmt01 on LAN to wazuh
+* Allows 22/tcp from mgmt01 on LAN to wazuh
+* Allows established traffic back through the related firewall
+
+### Firewall rule that allows ports 1514,1515 
+
+```bash
+set firewall ipv4 name LAN-to-MGMT rule 10 action accept 
+set firewall ipv4 name LAN-to-MGMT rule 10 description "Agent from LAN to Wazuh"
+set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1514,1515
+set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp
+```
+
+### Firewall rule that allows ports 443 (HTTPS), 22 (SSH) from mgmt01 on LAN to wazuh
+
+```bash
+set firewall ipv4 name LAN-to-MGMT rule 20 action accept 
+set firewall ipv4 name LAN-to-MGMT rule 20 description "HTTPS and SSH from mgmt01 to wazuh"
+set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443,22
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
+```
+
+### Allow established connection back 
+
+```bash
+set firewall ipv4 name LAN-to-MGMT rule 1 action accept
+set firewall ipv4 name LAN-to-MGMT rule 1 description "LAN back to MGMT"
+set firewall ipv4 name LAN-to-MGMT rule 1 state established
+```
+
+## MGMT to LAN
+
+Create a MGMT-TO-LAN firewall that:
+
+* Allows MGMT to initiate any connection to the LAN
+* Allows MGMT to initiate any connection to the DMZ
+* Allows established traffic back again
+
+### Firewall rule that allows MGMT to initiate any connection to the LAN
+
+```bash
+set firewall ipv4 name MGMT-to-LAN rule 10 action accept 
+set firewall ipv4 name MGMT-to-LAN rule 10 description "MGMT to LAN"
+set firewall ipv4 name MGMT-to-LAN rule 10 destination address 172.16.150.0/24 
+```
+
+### Firewall rule that allows MGMT to initiate any connection to the DMZ
+
+```bash
+set firewall ipv4 name MGMT-to-LAN rule 20 action accept 
+set firewall ipv4 name MGMT-to-LAN rule 20 description "MGMT to DMZ"
+set firewall ipv4 name MGMT-to-LAN rule 20 destination address 172.16.50.0/29
+```
+
+### Firewall rule that allows established traffic back again
+
+```bash
+set firewall ipv4 name MGMT-to-LAN rule 1 action accept 
+set firewall ipv4 name MGMT-to-LAN rule 1 description "MGMT back out to LAN"
+set firewall ipv4 name MGMT-to-LAN rule 1 state established
+```
 
 
