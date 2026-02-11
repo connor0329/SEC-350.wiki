@@ -208,6 +208,24 @@ commit save
 
 ```bash
 set firewall ipv4 name LAN-to-DMZ rule 20 action accept 
-set firewall ipv4 name LAN-to-DMZ rule 20 
+set firewall ipv4 name LAN-to-DMZ rule 20 description "Allow SSH from mgmt01 to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.0/29
+set firewall ipv4 name LAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
+commit save
 ```
+
+### Allow established connection back 
+
+```bash
+set firewall ipv4 name DMZ-to-LAN rule 1 action accept 
+set firewall ipv4 name DMZ-to-LAN rule 1 description "DMZ back out to LAN"
+set firewall ipv4 name DMZ-to-LAN rule 1 state established
+commit save
+```
+
+
+
+
 
