@@ -33,7 +33,7 @@ sudo dnf install mod_security mod_security_crs php php-common php-opcache php-cl
 sudo systemctl restart httpd
 ```
 
-### Delete the temporary 999 rule 
+### Delete the temporary 999 rule on fw01
 
 ```bash
 delete firewall ipv4 name DMZ-to-WAN rule 999
