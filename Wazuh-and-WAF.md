@@ -53,3 +53,16 @@ nano shell.php
 `isset($_GET['cmd'])` - Checks if someone actually provided a cmd parameter in the URL      
 `$_GET['cmd']` - Grabs whatever comes after ?cmd= in the URL (like ?cmd=whoami)       
 `system()` - Runs whatever command was passed as if you typed it directly in the terminal on the server
+
+###  Use the php webshell to execute a command like ifconfig on rw01
+
+<img width="526" height="135" alt="image" src="https://github.com/user-attachments/assets/f7616afc-4c57-464a-97bf-263c472115f9" />
+
+**Example flow:**
+
+User visits: `http://172.16.50.3/shell.php?cmd=whoami `
+PHP sees `cmd=whoami`   
+Runs `system('whoami')` on the server   
+Returns the output to the browser
+
+
