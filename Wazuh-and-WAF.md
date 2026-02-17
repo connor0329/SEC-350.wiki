@@ -60,7 +60,7 @@ nano shell.php
 
 **Example flow:**
 
-User visits: `http://172.16.50.3/shell.php?cmd=whoami `
+User visits: `http://172.16.50.3/shell.php?cmd=whoami`   
 PHP sees `cmd=whoami`   
 Runs `system('whoami')` on the server   
 Returns the output to the browser
