@@ -49,7 +49,7 @@ nano shell.php
 
 <img width="270" height="114" alt="image" src="https://github.com/user-attachments/assets/c8e4f81a-2917-450b-b8e9-d679abc1851d" />
 
-`<?php ?>` - Tells the web server this is PHP code that needs to be executed
-`$_GET['cmd']` - Grabs whatever comes after ?cmd= in the URL (like ?cmd=whoami)
-`isset($_GET['cmd'])` - Checks if someone actually provided a cmd parameter in the URL
+`<?php ?>` - Tells the web server this is PHP code that needs to be executed   
+`$_GET['cmd']` - Grabs whatever comes after ?cmd= in the URL (like ?cmd=whoami)   
+`isset($_GET['cmd'])` - Checks if someone actually provided a cmd parameter in the URL   
 `system()` - Runs whatever command was passed as if you typed it directly in the terminal on the server
