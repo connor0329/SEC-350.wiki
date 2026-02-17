@@ -7,5 +7,18 @@ This lab adds ModSecurity to the web server to protect it from malicious web req
 web01's ability to talk to the WAN and the WANs ability to talk to web01 might be currently restricted.  Updating and patching the server is one of the things we must do from time to time. We need to add a new permanent rule to Vyos such that established connections from the DMZ-to-WAN are allowed back through the WAN-to-DMZ firewall
 
 ```bash
-
+set firewall ipv4 name WAN-to-DMZ rule 1 action accept 
+set firewall ipv4 name WAN-to-DMZ rule 1 description "WAN back out to DMZ"
+set firewall ipv4 name WAN-to-DMZ rule 1 state established
+commit save
 ```
+
+## DMZ to WAN
+
+web01 needs to download software from the internet, but the DMZ-to-WAN firewall is currently blocking it, so rule 999 temporarily allows web01 to connect to the WAN for updates, then you delete it afterward to lock things back down.
+
+```bash
+set firewall ipv4 name DMZ-to-WAN rule 999 action accept 
+set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.3
+```
+
