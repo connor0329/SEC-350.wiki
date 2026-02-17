@@ -22,3 +22,34 @@ set firewall ipv4 name DMZ-to-WAN rule 999 action accept
 set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.3
 ```
 
+## Adding modsecurity and php to web01
+
+ModSecurity protects the web server by blocking malicious HTTP requests that come through normal web traffic on port 80, which the network firewall allows through. PHP is needed to run the webshell that demonstrates how attackers can execute commands on the server, which ModSecurity then detects and blocks.
+
+### modsecurity Install
+
+```bash
+sudo dnf install mod_security mod_security_crs php php-common php-opcache php-cli php-gd php-curl php-mysqlnd -y
+sudo systemctl restart httpd
+```
+
+### Delete the temporary 999 rule 
+
+```bash
+delete firewall ipv4 name DMZ-to-WAN rule 999
+commit save
+```
+
+### Create a simple php webshell
+
+```bash
+cd /var/www/html
+nano shell.php
+```
+
+<img width="270" height="114" alt="image" src="https://github.com/user-attachments/assets/c8e4f81a-2917-450b-b8e9-d679abc1851d" />
+
+`<?php ?>` - Tells the web server this is PHP code that needs to be executed
+`$_GET['cmd']` - Grabs whatever comes after ?cmd= in the URL (like ?cmd=whoami)
+`isset($_GET['cmd'])` - Checks if someone actually provided a cmd parameter in the URL
+`system()` - Runs whatever command was passed as if you typed it directly in the terminal on the server
