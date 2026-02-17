@@ -75,3 +75,13 @@ http://172.16.50.3/shell.php?cmd=cat%20/etc/passwd
 * `%20` is URL encoding for a space character 
 
 <img width="786" height="208" alt="image" src="https://github.com/user-attachments/assets/1f5c2bc5-141d-4d10-bdfc-1e6c26df1c4e" />
+
+
+## Find the alert triggered by the above step in apaches error logs on web01
+
+<img width="1170" height="167" alt="image" src="https://github.com/user-attachments/assets/d48f7849-fa41-44cc-8c2a-8374897916e1" />
+
+## Find the same alert triggered in the wazuh dashboard
+
+<img width="539" height="305" alt="image" src="https://github.com/user-attachments/assets/2d8b5b78-aee5-457b-a1dc-e8276341947e" />
+
