@@ -185,7 +185,24 @@ Run the above command on mgmt01
 
 ### SCP the package from mgmt01 to jump
 
-```bash
+SCP (Secure Copy Protocol) is a command that copies files between computers over SSH, letting you securely transfer files across the network using the same authentication as SSH.
 
+```bash
+scp wazuh-agent-4.3.11.deb connor@172.16.50.4:/home/connor/
+```
+
+### Install the agent on jump
+
+```bash
+ssh connor@172.16.50.4
+sudo WAZUH_MANAGER='172.16.200.10' dpkg -i ~/wazuh-agent-4.3.11.deb
+```
+
+### Start and enable the agent
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
 ```
 
