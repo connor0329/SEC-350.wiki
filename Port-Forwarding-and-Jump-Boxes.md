@@ -27,7 +27,8 @@ set nat destination rule 10 destination port 80
 set nat destination rule 10 inbound-interface name eth0
 set nat destination rule 10 protocol tcp
 set nat destination rule 10 translation address 172.16.50.3
-set nat destination rule 10 translation port '80'
+set nat destination rule 10 translation port 80
+commit save
 ```
 
 `eth0` - WAN's interface     
@@ -68,4 +69,91 @@ sudo netplan apply
 ```
 
 ## Firewalls and SSH
+
+### Adjust the firewall rules from LAN-TO-DMZ  such that mgmt01 can ssh into any server on the DMZ
+
+```bash
+set firewall name LAN-to-DMZ rule 20 action accept
+set firewall name LAN-to-DMZ rule 20 description 'Allow 22/TCP from mgmt01 to DMZ'
+set firewall name LAN-to-DMZ rule 20 destination address '172.16.50.0/29'
+set firewall name LAN-to-DMZ rule 20 destination port '22'
+set firewall name LAN-to-DMZ rule 20 protocol 'tcp'
+set firewall name LAN-to-DMZ rule 20 source address '172.16.150.10'
+commit save
+```
+
+* This has already been configured in a previous lab but is good review
+
+### Make sure that fw01 is only listening for SSH on the LAN interface (172.16.150.2) and not on all interfaces (0.0.0.0/0)
+
+If SSH listens on all interfaces (0.0.0.0), it's exposed on the WAN, DMZ, and LAN, meaning attackers from the internet or compromised DMZ servers could try to break into your firewall. By setting it to only listen on the LAN interface (172.16.150.2), SSH is only accessible from your trusted internal management network, so external attackers and DMZ systems can't even attempt to connect to it.
+
+```bash
+set service ssh listen-address 172.16.150.2
+delete service ssh listen-address 0.0.0.0
+commit save
+```
+
+## Key Generation on rw01
+
+On rw01, create a dedicated keypair that will only be used for ssh access to jump
+
+```bash
+ssh-keygen -t ed25519 -C "jump-access-key" -f ~/.ssh/jump_key
+```
+
+## Passwordless user on jump
+
+```bash
+sudo adduser --disabled-password connor-jump
+```
+
+## Create a port forward for tcp/22 (ssh) on the firewall and have it redirected to jump 
+
+This is so we are then able to copy rw01's public key to jump. This redirects any ssh traffic to 172.16.50.4
+
+```bash
+set nat destination rule 20 description "SSH->JUMP"
+set nat destination rule 20 destination port 22
+set nat destination rule 20 inbound-interface name eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation port 22
+commit save
+```
+
+### Adjust WAN-TO-DMZ to allow SSH from WAN into jump
+
+This is also so we are then able to copy rw01's public key to jump. This actually allows the traffic to go through
+
+```bash
+set firewall ipv4 name WAN-to-DMZ rule 20 action accept
+set firewall ipv4 name WAN-to-DMZ rule 20 description "Allow SSH from WAN to jump"
+set firewall ipv4 name WAN-to-DMZ rule 20 source address 10.0.17.0/24
+set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
+set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
+commit save
+```
+
+## Copying the public key from rw01 to jump
+
+### On jump as a sudo user create the .ssh directory and authorized_keys file
+
+```bash
+sudo mkdir -p /home/connor-jump/.ssh
+sudo touch /home/connor-jump/.ssh/authorized_keys
+sudo chmod 700 /home/connor-jump/.ssh
+sudo chmod 600 /home/connor-jump/.ssh/authorized_keys
+sudo chown -R connor-jump:connor-jump /home/connor-jump/.ssh
+```
+
+`sudo mkdir -p /home/connor-jump/.ssh` - Creates the .ssh directory inside connor-jump's home folder (the -p flag creates parent directories if needed and doesn't error if it already exists)   
+`sudo touch /home/connor-jump/.ssh/authorized_keys` - Creates an empty file called authorized_keys where SSH public keys will be stored   
+`sudo chmod 700 /home/connor-jump/.ssh` - Sets directory permissions to 700 (only the owner can read/write/execute, everyone else has no access) - SSH requires this for security   
+`sudo chmod 600 /home/connor-jump/.ssh/authorized_keys` - Sets file permissions to 600 (only the owner can read/write, everyone else has no access) - SSH requires this for security   
+`sudo chown -R connor-jump:connor-jump /home/connor-jump/.ssh` - Changes ownership of the .ssh directory and everything inside it to be owned by the connor-jump user and group (the -R means recursive, so it applies to all files inside)
+
+
+
 
