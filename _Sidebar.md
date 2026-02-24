@@ -10,3 +10,6 @@
 # Week 4 
 [[Wazuh]]   
 [[Network Firewalls]]
+
+# Week 5
+[[Wazuh and WAF]]
