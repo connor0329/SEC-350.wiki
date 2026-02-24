@@ -13,3 +13,6 @@
 
 # Week 5
 [[Wazuh and WAF]]
+
+# Week 6
+[[Port Forwarding and Box Jumps]]
