@@ -183,3 +183,9 @@ Via the wazuh dashboard select Agents > Deploy a new agent
 
 Run the above command on mgmt01
 
+### SCP the package from mgmt01 to jump
+
+```bash
+
+```
+
