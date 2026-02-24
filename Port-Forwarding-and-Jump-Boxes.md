@@ -30,7 +30,7 @@ set nat destination rule 10 translation address 172.16.50.3
 set nat destination rule 10 translation port '80'
 ```
 
-`eth0` - WAN's interface
+`eth0` - WAN's interface     
 `172.16.50.3` - web01's IP (Translates from WAN to web01)
 
 ## The Jump Box
