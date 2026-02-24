@@ -39,6 +39,33 @@ set nat destination rule 10 translation port '80'
 A Jump Box is a system, normally exposing SSH, RDP or a VPN port to a less secure network.  It is typically located within a DMZ and is used as an initial access point for remote administration.  Once authenticated to the Jump Box, you can leverage its position in the network to pivot to internal systems (so can an attacker).  It is regularly used in industry when someone needs network access.  The Jump Box needs to be resistant to Bruteforce password attacks and be watched like a hawk. Its access to internal networks should be restricted to what it needs and no more. We are going to deploy one of these to the DMZ for our external web admin to use when administering the web server.
 
 
+### Config
 
+#### Sudo User
 
+```bash
+sudo adduser connor
+sudo usermod -aG sudo connor
+su connor
+```
+
+#### Hostname
+
+```bash
+sudo hostnamectl set-hostname jump-connor
+```
+
+#### Networking 
+
+```bash
+sudo nano /etc/netplan/50-cloud-init.yaml
+```
+
+<img width="270" height="207" alt="image" src="https://github.com/user-attachments/assets/06aa0694-9f42-4347-bc33-fd5ae4116c42" />
+
+```bash
+sudo netplan apply
+```
+
+## Firewalls and SSH
 
