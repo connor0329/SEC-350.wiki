@@ -155,5 +155,31 @@ sudo chown -R connor-jump:connor-jump /home/connor-jump/.ssh
 `sudo chown -R connor-jump:connor-jump /home/connor-jump/.ssh` - Changes ownership of the .ssh directory and everything inside it to be owned by the connor-jump user and group (the -R means recursive, so it applies to all files inside)
 
 
+### Copy the public key from rw01 to jump
 
+I typed it out by hand, not suggested
+
+```bash
+nano /home/connor-jump/.ssh/authorized_keys
+```
+
+## Attempt your SSH from web01 to your fw01's eth0 address
+
+```bash
+ssh -i ~/.ssh/jump_key connor-jump@10.0.17.118
+```
+* This is to show the port-forwarding in action as 10.0.17.118 is the WAN's IP, yet it redirects you to jump's IP and attempts ssh access against the jump user and ip
+
+<img width="516" height="317" alt="image" src="https://github.com/user-attachments/assets/6b84e1d0-75e9-49d1-b064-130f3dfc02b7" />
+
+## Wazuh Agent on jump
+
+### On mgmt01 
+
+Via the wazuh dashboard select Agents > Deploy a new agent
+* Make sure you have the configurations correctly
+
+<img width="605" height="62" alt="image" src="https://github.com/user-attachments/assets/f2c1d0fe-a56d-47c8-9e0e-deca440baa9a" />
+
+Run the above command on mgmt01
 
