@@ -15,4 +15,4 @@
 [[Wazuh and WAF]]
 
 # Week 6
-[[Port Forwarding and Box Jumps]]
+[[Port Forwarding and Jump Boxes]]
