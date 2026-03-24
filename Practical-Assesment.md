@@ -108,3 +108,81 @@ network:
   version: 2
 ```
 
+```bash
+sudo netplan apply
+```
+
+### Set hostname
+
+```bash
+sudo hostnamectl set-hostname nginx-connor
+```
+
+### Create sudo user
+
+```bash
+sudo adduser connor
+sudo usermod -aG sudo connor
+```
+
+### Install nginx
+
+```bash
+sudo apt update
+sudo apt install nginx -y
+```
+
+### Delete the default welcome page
+
+```bash
+sudo rm /var/www/html/index.nginx-debian.html
+```
+
+### Create an index page with your hostname as its content
+
+```bash
+echo "nginx-connor" | sudo tee /var/www/html/index.html
+sudo systemctl restart nginx
+```
+
+### Test
+
+```bash
+ping champlain.edu
+```
+
+## Configure traveler (Windows)
+
+### Network
+
+<img width="320" height="298" alt="image" src="https://github.com/user-attachments/assets/c6bdac16-b821-4c15-b059-4d447765d68b" />
+
+### Hostname
+
+<img width="641" height="507" alt="image" src="https://github.com/user-attachments/assets/3b3642b2-ca9b-4d41-816c-97c083e162b2" />
+
+### Admin User
+
+<img width="321" height="365" alt="image" src="https://github.com/user-attachments/assets/1846427c-b5e1-498b-81ae-0ce1fb9c561a" />
+
+
+## Port forwarding on edge01
+
+Port forwarding rules redirect incoming traffic that hits edge01's WAN interface to specific servers inside the network - when someone connects to 10.0.17.118:80, it gets forwarded to nginx at 172.16.50.3:80, and connections to 10.0.17.118:22 get forwarded to jump at 172.16.50.4:22. This lets external users access internal services without knowing or being able to reach the actual internal IP addresses directly.
+
+### HTTP to nginx
+
+```bash
+set nat destination rule 10 inbound-interface name eth0
+set nat destination rule 10 translation address 172.16.50.3
+set nat destination rule 10 translation port 80
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 destination port 80
+set nat destination rule 10 description "HTTP->NGINX"
+```
+
+### SSH to jump
+
+```bash
+
+```
