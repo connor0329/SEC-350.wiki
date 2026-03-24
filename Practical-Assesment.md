@@ -68,3 +68,43 @@ set service dns forwarding systemash
 * 172.16.150.0/24 = LAN network can query
 * 172.16.200.0/28 = MGMT network can query (through fw-mgmt)
 
+### RIP (advertise DMZ to fw-mgmt)
+
+```bash
+set protocols rip interface eth2
+set protocols rip network 172.16.50.0/29
+```
+
+### SSH listen only on LAN
+
+```bash
+set service ssh listen-address 172.16.150.2
+set service ssh port 22
+```
+
+## Configure nginx
+
+Nginx is a web server software that serves websites and handles HTTP requests, similar to Apache. In this lab it's replacing web01 and serving a simple webpage from the DMZ that users can access through port forwarding on the firewall.
+
+### Network
+
+```bash
+sudo nano /etc/netplan/50-cloud-init.yaml
+```
+
+```yaml
+network:
+  ethernets:
+    ens18:
+      dhcp4: false
+      addresses:
+        - 172.16.50.3/29
+      nameservers:
+        addresses:
+          - 172.16.50.2
+      routes:
+        - to: default
+          via: 172.16.50.2
+  version: 2
+```
+
