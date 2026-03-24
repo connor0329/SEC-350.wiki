@@ -184,5 +184,17 @@ set nat destination rule 10 description "HTTP->NGINX"
 ### SSH to jump
 
 ```bash
-
+set nat destination rule 20 inbound-interface name eth0
+set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation port 22
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 destination port 22
+set nat destination rule 20 description "SSH->JUMP"
 ```
+
+### Test from traveler
+
+```bash
+curl http://10.0.17.118
+```
+
