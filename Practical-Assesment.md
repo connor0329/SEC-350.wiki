@@ -198,3 +198,8 @@ set nat destination rule 20 description "SSH->JUMP"
 curl http://10.0.17.118
 ```
 
+
+## Wazuh agent on nginx
+
+### 
+
