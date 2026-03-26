@@ -16,3 +16,6 @@
 
 # Week 6
 [[Port Forwarding and Jump Boxes]]
+
+# Week 8
+[[Practical Assessment]]
