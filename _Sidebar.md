@@ -18,4 +18,4 @@
 [[Port Forwarding and Jump Boxes]]
 
 # Week 8
-[[Practical Assessment]]
+[[Practical Assesment]]
