@@ -312,3 +312,25 @@ set firewall zone DMZ from LAN firewall name LAN-to-DMZ
 set firewall zone LAN from WAN firewall name WAN-to-LAN
 set firewall zone LAN from DMZ firewall name DMZ-to-LAN
 ```
+
+## DHCP Server
+
+### Install dhcp server
+
+```bash
+sudo apt update
+sudo apt install isc-dhcp-server -y
+```
+
+### Config
+
+```bash
+sudo nano /etc/dhcp/dhcpd.conf
+```
+
+<img width="300" height="78" alt="image" src="https://github.com/user-attachments/assets/7cae9f4f-b5df-409e-abd9-2c39cf99f766" />
+
+
+```bash
+sudo systemctl restart isc-dhcp-server
+```
