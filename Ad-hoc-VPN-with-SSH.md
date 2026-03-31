@@ -7,3 +7,19 @@ This lab sets up a way to remotely access mgmt02's desktop from traveler on the 
 1. Right-click Start → System → Remote Desktop
 2. Toggle Enable Remote Desktop to On
 3. Click Confirm
+
+## Edge01 - DMZ-to-LAN (allow jump to reach LAN)
+
+```bash
+configure
+set firewall ipv4 name DMZ-to-LAN rule 20 action accept
+set firewall ipv4 name DMZ-to-LAN rule 20 source address 172.16.50.4
+set firewall ipv4 name DMZ-to-LAN rule 20 destination address 172.16.150.0/24
+set firewall ipv4 name DMZ-to-LAN rule 20 destination port 3389
+set firewall ipv4 name DMZ-to-LAN rule 20 protocol tcp
+set firewall ipv4 name DMZ-to-LAN rule 20 description "Allow RDP from jump to LAN"
+commit
+save
+```
+
+## fw-mgmt - LAN-to-MGMT (allow traffic from LAN to reach mgmt02)
