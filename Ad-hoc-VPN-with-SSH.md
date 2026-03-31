@@ -44,3 +44,10 @@ ssh -L 3389:172.16.200.11:3389 connor-jump@10.0.17.118 -i C:\Users\champuser\.ss
 - `-L 3389:172.16.200.11:3389` = Forward local port 3389 to mgmt02's port 3389
 - `connor-jump@10.0.17.118` = SSH to jump through edge01's WAN IP
 - `-i C:\Users\champuser\.ssh\jump_key` = Use your SSH key
+
+## RDP through tunnel
+
+**Open Remote Desktop Connection:**
+
+Connect to:
+localhost
