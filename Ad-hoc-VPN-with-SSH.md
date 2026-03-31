@@ -51,3 +51,5 @@ ssh -L 3389:172.16.200.11:3389 connor-jump@10.0.17.118 -i C:\Users\champuser\.ss
 
 Connect to:
 localhost
+
+(make sure you're logged out of the mgmt02 box)
