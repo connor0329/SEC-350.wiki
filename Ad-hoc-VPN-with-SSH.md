@@ -14,7 +14,7 @@ This lab sets up a way to remotely access mgmt02's desktop from traveler on the 
 configure
 set firewall ipv4 name DMZ-to-LAN rule 20 action accept
 set firewall ipv4 name DMZ-to-LAN rule 20 source address 172.16.50.4
-set firewall ipv4 name DMZ-to-LAN rule 20 destination address 172.16.150.0/24
+set firewall ipv4 name DMZ-to-LAN rule 20 destination address 172.16.200.11
 set firewall ipv4 name DMZ-to-LAN rule 20 destination port 3389
 set firewall ipv4 name DMZ-to-LAN rule 20 protocol tcp
 set firewall ipv4 name DMZ-to-LAN rule 20 description "Allow RDP from jump to LAN"
@@ -38,12 +38,12 @@ save
 ## Create SSH tunnel from traveler
 
 ```bash
-ssh -L 3389:172.16.200.11:3389 connor-jump@10.0.17.118 -i C:\Users\champuser\.ssh\jump_key
+ssh -N -L 3389:172.16.200.11:3389 connor-jump@10.0.17.118 -i C:\Users\champuser\.ssh\jump_key
 ```
 
-**The `-L 3389:172.16.200.11:3389` part does this:**
+**The `-L 8888:172.16.200.11:3389` part does this:**
 
-1. **SSH opens port 3389 on traveler (localhost)** and listens there
+1. **SSH opens port 8888 on traveler (localhost)** and listens there
 2. **Any traffic sent to localhost:3389 on traveler** gets encrypted and pushed through the SSH connection to jump
 3. **Jump receives it and forwards it to 172.16.200.11:3389** (mgmt02)
 4. **The response travels back the same way**
@@ -56,6 +56,8 @@ ssh -L 3389:172.16.200.11:3389 connor-jump@10.0.17.118 -i C:\Users\champuser\.ss
 **Open Remote Desktop Connection:**
 
 Connect to:
-localhost
+127.0.0.1:8888
 
-(make sure you're logged out of the mgmt02 box)
+Username:
+mgmt02-connor/Connor
+
