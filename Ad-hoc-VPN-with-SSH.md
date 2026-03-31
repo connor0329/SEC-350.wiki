@@ -8,7 +8,7 @@ This lab sets up a way to remotely access mgmt02's desktop from traveler on the 
 2. Toggle Enable Remote Desktop to On
 3. Click Confirm
 
-## Edge01 - DMZ-to-LAN (allow jump to reach LAN)
+## Edge01 - DMZ-to-LAN (allow jump to RDP into LAN)
 
 ```bash
 configure
@@ -22,4 +22,25 @@ commit
 save
 ```
 
-## fw-mgmt - LAN-to-MGMT (allow traffic from LAN to reach mgmt02)
+## fw-mgmt - LAN-to-MGMT (allow RDP from LAN to reach mgmt02)
+
+```bash
+configure
+set firewall ipv4 name LAN-to-MGMT rule 30 action accept
+set firewall ipv4 name LAN-to-MGMT rule 30 destination address 172.16.200.11
+set firewall ipv4 name LAN-to-MGMT rule 30 destination port 3389
+set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 30 description "Allow RDP to mgmt02"
+commit
+save
+```
+
+## Create SSH tunnel from traveler
+
+```bash
+ssh -L 3389:172.16.200.11:3389 connor-jump@10.0.17.118 -i C:\Users\champuser\.ssh\jump_key
+```
+
+- `-L 3389:172.16.200.11:3389` = Forward local port 3389 to mgmt02's port 3389
+- `connor-jump@10.0.17.118` = SSH to jump through edge01's WAN IP
+- `-i C:\Users\champuser\.ssh\jump_key` = Use your SSH key
