@@ -41,7 +41,13 @@ save
 ssh -L 3389:172.16.200.11:3389 connor-jump@10.0.17.118 -i C:\Users\champuser\.ssh\jump_key
 ```
 
-- `-L 3389:172.16.200.11:3389` = Forward local port 3389 to mgmt02's port 3389
+**The `-L 3389:172.16.200.11:3389` part does this:**
+
+1. **SSH opens port 3389 on traveler (localhost)** and listens there
+2. **Any traffic sent to localhost:3389 on traveler** gets encrypted and pushed through the SSH connection to jump
+3. **Jump receives it and forwards it to 172.16.200.11:3389** (mgmt02)
+4. **The response travels back the same way**
+
 - `connor-jump@10.0.17.118` = SSH to jump through edge01's WAN IP
 - `-i C:\Users\champuser\.ssh\jump_key` = Use your SSH key
 
