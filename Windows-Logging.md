@@ -16,40 +16,40 @@ Server Manager → Manage → Add Roles and Features
 Before You Begin: Click Next
 Installation Type:
 
-Select Role-based or feature-based installation
-Click Next
+* Select Role-based or feature-based installation
+* Click Next
 
 
 Server Selection:
 
-Select Select a server from the server pool
-Choose your mgmt02 server (should be the only one listed)
-Click Next
+* Select Select a server from the server pool
+* Choose your mgmt02 server (should be the only one listed)
+* Click Next
 
 
 Server Roles:
 
-Check Active Directory Domain Services
-Pop-up will ask to add features - click Add Features
-Click Next
+* Check Active Directory Domain Services
+* Pop-up will ask to add features - click Add Features
+* Click Next
 
 
 Features:
 
-Leave defaults (DNS Server will be added automatically later)
-Click Next
+* Leave defaults (DNS Server will be added automatically later)
+* Click Next
 
 
 AD DS:
 
-Click Next (just informational)
+* Click Next (just informational)
 
 
 Confirmation:
 
-Click Install
-Wait for installation to complete
-Don't close yet - click Promote this server to a domain controller
+* Click Install
+* Wait for installation to complete
+* Don't close yet - click Promote this server to a domain controller
 
 
 
