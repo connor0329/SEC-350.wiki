@@ -11,7 +11,7 @@ Server Manager → Manage → Add Roles and Features
 
 #### Active Directory Installation Steps
 
-1. Add Roles and Features Wizard:
+**1. Add Roles and Features Wizard:**
 
 Before You Begin: Click Next
 Installation Type:
@@ -51,5 +51,55 @@ Confirmation:
 * Wait for installation to complete
 * Don't close yet - click Promote this server to a domain controller
 
+**2. Active Directory Configuration Wizard:**
 
+Deployment Configuration:
+
+Select Add a new forest
+Root domain name: connor.local (or yourlastname.local)
+Click Next
+
+
+Domain Controller Options:
+
+Forest functional level: Windows Server 2016 (or highest available)
+Domain functional level: Windows Server 2016 (or highest available)
+Check Domain Name System (DNS) server
+Check Global Catalog (GC)
+DSRM Password: Enter a strong password (save it!)
+Click Next
+
+
+DNS Options:
+
+Warning about delegation - ignore it, click Next
+
+
+Additional Options:
+
+NetBIOS name will auto-populate (CONNOR)
+Click Next
+
+
+Paths:
+
+Leave defaults (C:\Windows\NTDS, etc.)
+Click Next
+
+
+Review Options:
+
+Review settings
+Click Next
+
+
+Prerequisites Check:
+
+Wait for checks to complete
+Warnings are normal - click Install
+
+
+Installation:
+
+Server will automatically restart when done
 
