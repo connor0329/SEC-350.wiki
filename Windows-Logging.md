@@ -161,7 +161,7 @@ set firewall ipv4 name LAN-to-MGMT rule 41 description "Allow AD UDP from LAN to
 ## Change DNS and join Domain on wks01
 
 1. Set DNS to mgmt02's IP: 172.16.200.11
-2. System → Advanced → Computer Name → Change
+2. Windows+R → sysdm.cpl → Computer Name → Change
 3. Join domain: connor.local
 4. Enter domain admin credentials
 5. Restart
