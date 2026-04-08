@@ -102,3 +102,67 @@ Installation:
 
 * Server will automatically restart when done
 
+## Open firewall ports on fw-mgmt for domain join
+
+Active Directory isn't a single service, it's a collection of multiple services working together (Kerberos for authentication, LDAP for directory queries, DNS for name resolution, SMB for file sharing/group policy, RPC for remote management, etc.), and each service requires its own specific port to communicate between the domain controller and client machines. When wks01 joins the domain, it needs to talk to mgmt02 using all these different services simultaneously, so all the corresponding ports must be open or the domain join will fail at whichever service can't connect.
+
+### TCP Ports
+
+```bash
+set firewall group port-group AD_TCP port 53
+set firewall group port-group AD_TCP port 88
+set firewall group port-group AD_TCP port 135
+set firewall group port-group AD_TCP port 139
+set firewall group port-group AD_TCP port 389
+set firewall group port-group AD_TCP port 445
+set firewall group port-group AD_TCP port 464
+set firewall group port-group AD_TCP port 636
+set firewall group port-group AD_TCP port 3268
+set firewall group port-group AD_TCP port 3269
+set firewall group port-group AD_TCP port 49152-65535
+```
+
+### UDP Ports
+
+```bash
+set firewall group port-group AD_UDP port 53
+set firewall group port-group AD_UDP port 88
+set firewall group port-group AD_UDP port 123
+set firewall group port-group AD_UDP port 389
+set firewall group port-group AD_UDP port 464
+```
+
+## Apply AD port groups to LAN-to-MGMT firewall rules
+
+### AD TCP from LAN to mgmt02
+
+```bash
+set firewall ipv4 name LAN-to-MGMT rule 40 action accept
+set firewall ipv4 name LAN-to-MGMT rule 40 source address 172.16.150.100-172.16.150.150
+set firewall ipv4 name LAN-to-MGMT rule 40 destination address 172.16.200.11
+set firewall ipv4 name LAN-to-MGMT rule 40 destination group port-group AD_TCP
+set firewall ipv4 name LAN-to-MGMT rule 40 protocol tcp
+set firewall ipv4 name LAN-to-MGMT rule 40 description "Allow AD TCP from LAN to mgmt02"
+```
+
+wks01 is getting a DHCP lease somewhere in the IP range: 172.16.150.100-172.16.150.150 configured from [[Practical Assessment]]
+
+### AD UDP from LAN to mgmt02
+
+```bash
+set firewall ipv4 name LAN-to-MGMT rule 41 action accept
+set firewall ipv4 name LAN-to-MGMT rule 41 source address 172.16.150.100-172.16.150.150
+set firewall ipv4 name LAN-to-MGMT rule 41 destination address 172.16.200.11
+set firewall ipv4 name LAN-to-MGMT rule 41 destination group port-group AD_UDP
+set firewall ipv4 name LAN-to-MGMT rule 41 protocol udp
+set firewall ipv4 name LAN-to-MGMT rule 41 description "Allow AD UDP from LAN to mgmt02"
+```
+
+## Change DNS and join Domain on wks01
+
+1. Set DNS to mgmt02's IP: 172.16.200.11
+2. System → Advanced → Computer Name → Change
+3. Join domain: connor.local
+4. Enter domain admin credentials
+5. Restart
+
