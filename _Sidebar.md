@@ -21,4 +21,4 @@
 [[Practical Assesment]]
 
 # Week 9
-[[Ad hoc and VPN]]
+[[Ad hoc VPN with SSH]]
