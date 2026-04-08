@@ -19,3 +19,6 @@
 
 # Week 8
 [[Practical Assesment]]
+
+# Week 9
+[[Ad hoc and VPN]]
