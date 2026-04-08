@@ -2,14 +2,13 @@
 
 Set up Active Directory on mgmt02, join wks01 to the domain, install Wazuh agents on both Windows machines, and monitor various login events (successful logins, failed logins, RDP connections) through Wazuh.
 
-## Active Directory Setup on mgmt02
 
-### Install Active Directory Domain Services
+## Install Active Directory Domain Services on mgmt02
 
 Server Manager → Manage → Add Roles and Features   
 * Select "Active Directory Domain Services"
 
-#### Active Directory Installation Steps
+### Active Directory Installation Steps
 
 **1. Add Roles and Features Wizard:**
 
