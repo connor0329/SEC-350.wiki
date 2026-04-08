@@ -145,7 +145,7 @@ set firewall ipv4 name LAN-to-MGMT rule 40 protocol tcp
 set firewall ipv4 name LAN-to-MGMT rule 40 description "Allow AD TCP from LAN to mgmt02"
 ```
 
-wks01 is getting a DHCP lease somewhere in the IP range: 172.16.150.100-172.16.150.150 configured from [[Practical Assessment]]
+wks01 is getting a DHCP lease somewhere in the IP range: 172.16.150.100-172.16.150.150 configured from [[Practical Assesment]]
 
 ### AD UDP from LAN to mgmt02
 
