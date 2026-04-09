@@ -191,9 +191,32 @@ This installs freerdp and then connects to mgmt02 with a drive share of my home 
 
 ### Install the agent 
 
-In PowerShell and administrator:
+In PowerShell as administrator:
 
 ```bash
 .\wazuh-agent-4.3.11-1.msi /q WAZUH_MANAGER="172.16.200.10"
-NET START WazuhSvc
+Start-Service WazuhSvc
 ```
+
+## Install Wazuh agent on wks01
+
+wks01 has internet access, so you can download it directly:
+
+```bash
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.3.11-1.msi -OutFile C:\Users\Public\wazuh-agent.msi
+```
+
+### Start the agent 
+
+Open PowerShell and Admin
+
+```bash
+cd C:\Users\Public
+.\wazuh-agent.msi /q WAZUH_MANAGER="172.16.200.10"
+Start-Service WazuhSvc
+```
+
+
+
+
+
