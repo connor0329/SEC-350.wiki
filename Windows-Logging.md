@@ -166,3 +166,34 @@ set firewall ipv4 name LAN-to-MGMT rule 41 description "Allow AD UDP from LAN to
 4. Enter domain admin credentials
 5. Restart
 
+
+## Install Wazuh agent on mgmt02
+
+mgmt02 can't reach internet directly so we are going to download the agent on a system that CAN reach internet (like mgmt01 or wazuh itself), then copy to Windows boxes.
+
+### Install the Windows Installer wazuh agent (.msi)
+
+```bash
+curl -O https://packages.wazuh.com/4.x/windows/wazuh-agent-4.3.11-1.msi
+```
+
+### Connect to mgmt01 using freerdp
+
+FreeRDP is an open-source Remote Desktop Protocol client for Linux that allows you to connect to and control Windows computers remotely from a Linux system.
+
+```bash
+sudo apt install freerdp2-x11 -y
+xfreerdp /v:172.16.200.11 /u:connor-adm /cert:ignore /drive:share,/home/champuser
+```
+
+This installs freerdp and then connects to mgmt02 with a drive share of my home directory so I can copy the .msi wazuh agent file to mgmt02
+
+
+### Install the agent 
+
+In PowerShell and administrator:
+
+```bash
+.\wazuh-agent-4.3.11-1.msi /q WAZUH_MANAGER="172.16.200.10"
+NET START WazuhSvc
+```
