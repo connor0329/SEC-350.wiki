@@ -145,5 +145,13 @@ Zeek's binaries are installed in `/opt/zeek/bin` which isn't in the default PATH
 sudo nano /root/.profile
 ```
 
-<img width="454" height="227" alt="image" src="https://github.com/user-attachments/assets/18e873e4-39f8-49e8-ab11-aefc53ad4c55" />
+<img width="468" height="177" alt="image" src="https://github.com/user-attachments/assets/0154e0ad-fa27-45c8-aec7-6f54947a0b73" />
+
+
+```bash 
+sudo -i
+source /root/.profile
+echo $PATH
+```
+
 
