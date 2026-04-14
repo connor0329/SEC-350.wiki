@@ -169,9 +169,10 @@ zeekctl status
 ### On edge01 capture DNS traffic
 
 ```bash
-timeout 60 tcpdump -i eth2 -w /tmp/dns_capture.pcap port 53
+timeout 60 tcpdump -i eth1 -w /tmp/dns_capture.pcap port 53
 ```
 
+This captures all DNS traffic (port 53) on the eth2 interface for 60 seconds and saves it to a pcap file at /tmp/dns_capture.pcap
 
 
 #### While capture is running, on wks01
@@ -184,3 +185,22 @@ Browse to a website
 Run nslookup google.com
 
 <img width="362" height="248" alt="image" src="https://github.com/user-attachments/assets/6eb42781-a0bb-453c-b116-8bdbfd4c7911" />
+
+
+### On edge01 copy the pcap to zeek
+
+```bash
+scp /tmp/dns_capture.pcap connor@172.16.50.6:/home/connor/
+```
+
+### On zeek process the pcap
+
+```bash
+/opt/zeek/bin/zeek -C -r /home/connor/dns_capture.pcap policy/tuning/json-logs.zeek
+```
+
+This processes the saved pcap file offline with Zeek, analyzing the network traffic in it and generating log files (like dns.log, http.log, etc.) in JSON format instead of reading live traffic
+
+
+
+
