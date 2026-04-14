@@ -154,4 +154,33 @@ source /root/.profile
 echo $PATH
 ```
 
+### Deploy Zeek
 
+```bash
+zeekctl deploy
+zeekctl status
+```
+
+<img width="510" height="388" alt="image" src="https://github.com/user-attachments/assets/5af34fcb-71ee-48c3-9f40-e42954bb4624" />
+
+
+## Capturing and Analyzing Traffic
+
+### On edge01 capture DNS traffic
+
+```bash
+timeout 60 tcpdump -i eth2 -w /tmp/dns_capture.pcap port 53
+```
+
+
+
+#### While capture is running, on wks01
+
+Browse to a website
+
+<img width="633" height="252" alt="image" src="https://github.com/user-attachments/assets/6ef0d54a-ae7a-4197-9c21-a2828809c6d4" />
+
+
+Run nslookup google.com
+
+<img width="362" height="248" alt="image" src="https://github.com/user-attachments/assets/6eb42781-a0bb-453c-b116-8bdbfd4c7911" />
