@@ -25,3 +25,6 @@
 
 # Week 10
 [[Windows Logging]]
+
+# Week 11
+[[Zeek]]
