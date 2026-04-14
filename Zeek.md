@@ -97,7 +97,7 @@ sudo mv /opt/zeek/etc/node.cfg /opt/zeek/etc/node.orig
 nano /opt/zeek/etc/node.orig
 ```
 
-<img width="488" height="315" alt="image" src="https://github.com/user-attachments/assets/7385f900-8433-4893-8696-179c0df62825" />   
+<img width="488" height="315" alt="image" src="https://github.com/user-attachments/assets/7385f900-8433-4893-8696-179c0df62825" />      
 
 
 **logger** - Writes all the network logs to disk (dns.log, http.log, ssh.log, etc.)   
