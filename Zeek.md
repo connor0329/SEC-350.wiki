@@ -105,3 +105,14 @@ nano /opt/zeek/etc/node.orig
 **proxy** - Sits between workers and manager, handles load balancing and reduces workload on the manager   
 **worker** - Does the actual work of analyzing network traffic on a specific interface and detecting suspicious activity
 
+### Configure Networks
+
+```bash
+sudo nano /opt/zeek/etc/networks.cfg
+```
+
+<img width="590" height="187" alt="image" src="https://github.com/user-attachments/assets/c03f9445-c3d3-4e1c-97ef-8b4f8496d236" />
+
+
+This tells Zeek which IP ranges are your internal networks so it can categorize traffic as internal (DMZ or MGMT) versus external, making it easier to identify when internal systems are talking to each other versus when they're communicating with the outside world
+
