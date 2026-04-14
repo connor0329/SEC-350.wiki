@@ -70,5 +70,16 @@ sudo systemctl start ntp
 Zeek is a network monitoring tool that captures and analyzes network traffic, creating detailed logs about connections, protocols, and activities happening on the network (like DNS queries, HTTP requests, SSH sessions, and RDP connections). In this lab, it's being used to monitor DMZ and MGMT network traffic by processing packet captures from edge01, generating human-readable logs that help identify what systems are communicating with each other and detect potentially suspicious behavior.
 
 ```bash
+echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
 
+curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/zeek.gpg > /dev/null
+
+
+sudo apt install zeek -y
 ```
+
+* Echo command adds the Zeek repository URL to Ubuntu's list of software sources so apt knows where to download Zeek from
+* Curl command downloads and installs the repository's security key so Ubuntu can verify the packages are authentic and safe
+
+
+
