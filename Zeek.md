@@ -74,12 +74,34 @@ echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04
 
 curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/zeek.gpg > /dev/null
 
-
+sudo apt update
 sudo apt install zeek -y
 ```
 
 * Echo command adds the Zeek repository URL to Ubuntu's list of software sources so apt knows where to download Zeek from
 * Curl command downloads and installs the repository's security key so Ubuntu can verify the packages are authentic and safe
 
+## Configure Zeek
 
+### Backup node.cfg
+
+The node.cfg file defines how Zeek's monitoring cluster is configured (which interfaces to monitor, what roles different components have), and we back it up before replacing it with our custom configuration so we can reference the original settings or restore them if something goes wrong
+
+```bash
+sudo mv /opt/zeek/etc/node.cfg /opt/zeek/etc/node.orig
+```
+
+### Create new node.cf
+
+```bash
+nano /opt/zeek/etc/node.orig
+```
+
+<img width="488" height="315" alt="image" src="https://github.com/user-attachments/assets/7385f900-8433-4893-8696-179c0df62825" />
+
+
+**logger** - Writes all the network logs to disk (dns.log, http.log, ssh.log, etc.)   
+**manager** - Coordinates the whole Zeek system, makes policy decisions, tells other components what to do    
+**proxy** - Sits between workers and manager, handles load balancing and reduces workload on the manager   
+**worker** - Does the actual work of analyzing network traffic on a specific interface and detecting suspicious activity
 
