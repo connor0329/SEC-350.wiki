@@ -25,3 +25,12 @@ nmtui
 <img width="513" height="450" alt="image" src="https://github.com/user-attachments/assets/b95f409d-2585-4b84-9d70-1bfafb97fa6c" />
 
 
+### Rename hostname
+
+```bash
+sudo hostnamectl set-hostname zeek-connor
+```
+
+
+
+
