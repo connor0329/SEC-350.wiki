@@ -116,3 +116,34 @@ sudo nano /opt/zeek/etc/networks.cfg
 
 This tells Zeek which IP ranges are your internal networks so it can categorize traffic as internal (DMZ or MGMT) versus external, making it easier to identify when internal systems are talking to each other versus when they're communicating with the outside world
 
+
+### Enable JSON logging
+
+```bash
+sudo nano /opt/zeek/share/zeek/site/local.zeek
+```
+
+<img width="598" height="122" alt="image" src="https://github.com/user-attachments/assets/224eeb84-2c67-4ea5-bca6-179fd24b1f1c" />
+
+This tells Zeek to output its logs in JSON format instead of the default pipe-delimited format, making them easier to read and parse with tools like jq
+
+### Set log rotation
+
+```bash
+sudo nano /opt/zeek/etc/zeekctl.cfg
+```
+<img width="589" height="279" alt="image" src="https://github.com/user-attachments/assets/eb6219c1-d502-47ee-abc4-2f7796b25b54" />
+
+This sets Zeek to create new log files every 86400 seconds (24 hours), preventing logs from growing infinitely large and making them easier to archive and analyze by day
+
+
+## Add Zeek to Root path
+
+Zeek's binaries are installed in `/opt/zeek/bin` which isn't in the default PATH, so adding it lets you run Zeek commands like `zeekctl` from anywhere without typing the full path. Zeek operations require root privileges, so we add it to root's PATH specifically so root can easily access the commands
+
+```bash
+sudo nano /root/.profile
+```
+
+<img width="454" height="227" alt="image" src="https://github.com/user-attachments/assets/18e873e4-39f8-49e8-ab11-aefc53ad4c55" />
+
