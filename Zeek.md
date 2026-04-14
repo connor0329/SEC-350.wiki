@@ -55,3 +55,20 @@ set firewall ipv4 name DMZ-to-WAN rule 15 protocol udp
 set firewall ipv4 name DMZ-to-WAN rule 15 description "Allow NTP for DMZ"
 ```
 
+
+## Install NTP
+
+```bash
+sudo apt install ntp -y
+sudo systemctl enable ntp
+sudo systemctl start ntp
+```
+
+
+## Install Zeek
+
+Zeek is a network monitoring tool that captures and analyzes network traffic, creating detailed logs about connections, protocols, and activities happening on the network (like DNS queries, HTTP requests, SSH sessions, and RDP connections). In this lab, it's being used to monitor DMZ and MGMT network traffic by processing packet captures from edge01, generating human-readable logs that help identify what systems are communicating with each other and detect potentially suspicious behavior.
+
+```bash
+
+```
