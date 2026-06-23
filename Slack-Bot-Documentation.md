@@ -10,7 +10,7 @@
 
 # Host Lookup 
 
-The `fog_search_host()` function searches FOG for a host that matches the "hostname" given by the user
+**The `fog_search_host()` function searches FOG for a host that matches the "hostname" given by the user**
 
 1. Sends a GET Request to the FOG API (httpx.get)
 2. Authenticates Using the headers in `FOG_HEADERS` (headers=FOG_HEADERS)
