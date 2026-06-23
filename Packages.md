@@ -14,8 +14,10 @@
 
 # os
 
-
-
 # sys 
 
 # getpass
+
+# load_dotenv
+
+`load_dotenv()` loads variables from your .env file into the environment.
