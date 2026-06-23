@@ -32,4 +32,10 @@
 
 **The `fog_deploy()` function creates a task for a specified host**
 
-1. 
+1. Initiates a POST that is sent to `/fog/host/<host_id>/task` in a JSON body that has the wanted task type
+
+```json
+{
+  "taskTypeID": 10
+}
+```
