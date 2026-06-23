@@ -1,6 +1,6 @@
 # httpx
 
-Sends HTTP requests to the FOG API, like GET /host/search and POST /host/task
+**Sends HTTP requests to the FOG API, like GET /host/search and POST /host/task**
 
 `httpx.get` - A GET request used to get information from the server
 
@@ -8,7 +8,7 @@ Sends HTTP requests to the FOG API, like GET /host/search and POST /host/task
 
 # json
 
-Used to convert Python data into JSON strings and convert JSON strings back into Python data
+**Used to convert Python data into JSON strings and convert JSON strings back into Python data**
 
 `json.dumps` - converts a Python object  (dictionary or list) into a JSON-formatted string
 
