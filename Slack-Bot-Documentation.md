@@ -44,3 +44,18 @@
 
 # Slash Command Handler
 
+**The `/image` command is made using SlackBolt**
+
+## User Input
+
+When a user types
+
+`/image lab-pc-01`
+
+The handler:
+
+1. Acknowledges the slack request (`ack()`)
+2. 
+
+
+
