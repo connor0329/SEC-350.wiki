@@ -34,6 +34,8 @@
 
 1. Initiates a POST that is sent to `/fog/host/<host_id>/task` in a JSON body that has the wanted task type
 
+## Example
+
 ```json
 {
   "taskTypeID": 10
