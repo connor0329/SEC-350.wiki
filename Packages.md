@@ -30,4 +30,4 @@
 
 **App comes from Slack Bolt and it makes your Slack bot application**
 
-`app = App(token=SLACK_BOT_TOKEN)` ->
+`app = App(token=SLACK_BOT_TOKEN)` -->
