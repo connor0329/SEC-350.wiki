@@ -1,4 +1,4 @@
-### Environment Variables
+# Environment Variables
 
 **All stored in the .env**
 
@@ -8,7 +8,7 @@
 `FOG_SERVER` - URL of the FOG server  
 `FOG_API_TOKEN` - API token used to authenticate requests to FOG  
 
-### Host Lookup 
+# Host Lookup 
 
 The `fog_search_host()` function searches FOG for a host that matches the "hostname" given by the user
 
