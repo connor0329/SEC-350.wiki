@@ -55,7 +55,7 @@ When a user types
 The handler:
 
 1. Acknowledges the slack request (`ack()`)
-2. 
+2.  
 
 
 
