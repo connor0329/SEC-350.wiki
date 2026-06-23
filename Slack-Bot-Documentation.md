@@ -16,3 +16,20 @@
 2. Authenticates Using the headers in `FOG_HEADERS` (headers=FOG_HEADERS)
 3. Parses the json dictionary 
 4. Returns a list of matching hosts (return data)
+
+## Response
+
+```json
+[
+  {
+    "id": 76,
+    "name": "lab-pc-01"
+  }
+]
+```
+
+# Deployment
+
+**The `fog_deploy()` function creates a task for a specified host**
+
+1. 
