@@ -14,6 +14,10 @@
 
 # os
 
+**lets your program read environment variables**
+
+`os.environ["environment variable"]` - pull values from your .env file after load_dotenv() runs
+
 # sys 
 
 # getpass
@@ -21,3 +25,9 @@
 # load_dotenv
 
 `load_dotenv()` loads variables from your .env file into the environment.
+
+# App
+
+**App comes from Slack Bolt and it makes your Slack bot application**
+
+`app = App(token=SLACK_BOT_TOKEN)` ->
