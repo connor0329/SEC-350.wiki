@@ -22,7 +22,7 @@
 
 # getpass
 
-`getpass.getpass("FOG User Token: ")`
+`getpass.getpass("FOG User Token: ")` - Asks the user to type their FOG user token in the terminal
 
 # load_dotenv
 
