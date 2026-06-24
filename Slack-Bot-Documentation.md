@@ -115,6 +115,8 @@ Example message:
 
 # Button Handlers
 
-After the bot sends the confirmation message it then waits for the user to click *Confirm* or *Cancel*
+After the bot sends the confirmation message it then waits for the user to click **Confirm** or **Cancel**
+
+
 
 
