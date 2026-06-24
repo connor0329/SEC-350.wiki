@@ -76,14 +76,26 @@ hosts = [
 ]
 ```
 
-The bot will always select the first result 
+The bot will then select the first result: 
 
 ```python
 host = hosts[0]
 ```
 
+That makes:
 
+```json
+host = {
+    "id": 76,
+    "name": "lab-pc-01"
+}
+```
 
+This makes access to properties easy:
 
+```json
+host["id"]
+host["name"]
+```
 
 
