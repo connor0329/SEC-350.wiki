@@ -117,6 +117,13 @@ Example message:
 
 After the bot sends the confirmation message it then waits for the user to click **Confirm** or **Cancel**
 
+Slack connects each button to a handler using the button's `action_id`
 
+# Confirm Deployment Button
+
+```python
+@app.action("deploy_confirm") 
+def handle_deploy_confirm(ack, body, respond):
+```
 
 
