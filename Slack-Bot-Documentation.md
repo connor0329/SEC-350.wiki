@@ -98,4 +98,18 @@ host["id"]
 host["name"]
 ```
 
-##
+## Confirmation 
+
+**Before actually creating a deployment task, the bot will ask the user to confirm**
+
+The confirmation message will have
+
+* Hostname
+* FOG host ID
+* Interactive buttons
+
+Example message:
+
+`Ready to deploy the assigned image to lab-pc-01 (id 76). Confirm?`
+
+
