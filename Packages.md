@@ -20,6 +20,8 @@
 
 # sys 
 
+`sys.exit(1)` - Stops the program immediately
+
 # getpass
 
 `getpass.getpass("FOG User Token: ")` - Asks the user to type their FOG user token in the terminal
