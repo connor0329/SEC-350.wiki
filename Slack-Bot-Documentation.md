@@ -173,9 +173,60 @@ This could happen due to:
 * Network issue
 
 
+# Cancel Deployment Button 
+
+```python 
+@app.action("deploy_cancel") 
+def handle_deploy_cancel(ack, respond):
+```
+
+Handler runs when the user interacts with the cancel button
+
+# Main Function
+
+The `main()` function gets the bot ready before it starts listening to Slack
+
+`global FOG_HEADERS` lets the function update the `FOG_HEADERS` dictionary created at the beginning of the file
+
+# FOG User Token Prompt
+
+```python
+fog_user_token = getpass.getpass("FOG user token: ").strip()
+```
+
+Asks the user to enter the FOG user token when the bot starts (also hides the token while it is being typed or pasted)
+
+* The token is not stored in the `.env` file, which is useful to prevent the bot from automatically starting a deployment after reboot
+
+# FOG Headers
+
+```json
+FOG_HEADERS = {
+    "fog-api-token": FOG_API_TOKEN,
+    "fog-user-token": fog_user_token,
+    "Content-Type": "application/json",
+}
+```
+
+Creates the necessary headers that are used in every FOG API request
 
 
+# Token Validation
 
+```python
+r = httpx.get(f"{FOG_SERVER}/fog/host", headers=FOG_HEADERS, timeout=10)
+```
 
+Before the bot actually starts it sends a test request to FOG
+    
+# Starting the Slack Bot
+
+```python
+SocketModeHandler(app, SLACK_APP_TOKEN).start()
+```
+
+Once the FOG token is validated, the bot will automatically start listening for Slack events 
+
+`SocketModeHandler` keeps the bot running and allows it receive slash commands, button clicks, and slack interactions
 
 
