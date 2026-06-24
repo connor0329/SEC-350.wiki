@@ -76,6 +76,12 @@ hosts = [
 ]
 ```
 
+The bot will always select the first result 
+
+```python
+host = hosts[0]
+```
+
 
 
 
