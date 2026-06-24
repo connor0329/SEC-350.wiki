@@ -154,7 +154,27 @@ So after `json.loads()`, the payload is:
 
 ***
 
+```python
+fog_deploy(payload["id"])
 ```
+
+This queues the deployment task in FOG using the intended host ID. The hostname is not used to queue the task; the host ID is what FOG needs
+
+# Failed Deployment 
+
+If FOG fails to queue the task, the bot replaces the confirmation message with an error  
+    
+    
+This could happen due to:
+
+* Invalid FOG token 
+* FOG API issue
+* Wrong task type
+* Network issue
+
+
+
+
 
 
 
