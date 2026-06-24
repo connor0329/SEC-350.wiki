@@ -113,3 +113,8 @@ Example message:
 `Ready to deploy the assigned image to lab-pc-01 (id 76). Confirm?`
 
 
+# Button Handlers
+
+After the bot sends the confirmation message it then waits for the user to click *Confirm* or *Cancel*
+
+
