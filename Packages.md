@@ -33,3 +33,7 @@
 `app = App(token=SLACK_BOT_TOKEN)` - Creates a Slack app using the bot token
 
 `@app.command("/image")` - Makes the /image slash command
+
+`@app.action("deploy_confirm")` - Connects the Deploy button to the code that handles the click
+
+`@app.action("deploy_cancel")` - Connects the Cancel button 
