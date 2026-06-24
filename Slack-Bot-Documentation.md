@@ -131,5 +131,20 @@ This handler runs when the user clicks the Confirm button
 
 ***
 
+```python
+payload = json.loads(body["actions"][0]["value"])
+```
+
+Reads the hidden button value and turns it into a dictionary
+
+The value was created with 
+
+```python
+value = json.dumps({"id": host["id"], "name": host["name"]})
+```
+
+
+
+
 
 
