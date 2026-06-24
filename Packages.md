@@ -22,6 +22,8 @@
 
 # getpass
 
+`getpass.getpass("FOG User Token: ")`
+
 # load_dotenv
 
 `load_dotenv()` loads variables from your .env file into the environment.
