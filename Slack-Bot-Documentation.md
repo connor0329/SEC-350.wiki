@@ -56,7 +56,7 @@ The handler:
 
 1. Acknowledges the slack request --> `ack()`
 2. Takes the hostname typed by the user --> `hostname = command["text"].strip()`
-3. Searches FOG for the user given hostname --> hosts = fog_search_host(hostname)
+3. Searches FOG for the user given hostname --> `hosts = fog_search_host(hostname)`
 4. Checks that a matching host exists
 5. Makes a confirmation message
 6. Sends the confirmation message back to Slack
