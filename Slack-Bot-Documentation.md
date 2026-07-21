@@ -7,6 +7,15 @@
 `ALLOWED_CHANNEL_IDS` - Restricts command usage to approved channels  
 `FOG_SERVER` - URL of the FOG server  
 `FOG_API_TOKEN` - API token used to authenticate requests to FOG  
+`NINJA_BASE_URL` - URL of NinjaOne API
+`NINJA_CLIENT_ID` - Client ID that authenticates with NinjaOne
+`NINJA_CLEINT_SECRET` - Secret in parallel with Client ID to get an access token 
+`NINJA_ALERT_CHANNEL_ID` - Slack channel where the alerts get sent to 
+
+# Internal Organizations
+
+```python
+INTERNAL_ORGS = {"Cyber.Local", "Forensics Lab", "Leahy Center"}
 
 # Host Lookup 
 
