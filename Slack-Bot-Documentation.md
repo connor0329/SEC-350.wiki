@@ -18,6 +18,8 @@
 INTERNAL_ORGS = {"Cyber.Local", "Forensics Lab", "Leahy Center"}
 ```
 
+Stores the organizations the bot will monitor (Only internal orgs)
+
 # Host Lookup 
 
 **The `fog_search_host()` function searches FOG for a host that matches the "hostname" given by the user**
@@ -51,6 +53,8 @@ INTERNAL_ORGS = {"Cyber.Local", "Forensics Lab", "Leahy Center"}
   "taskTypeID": 10
 }
 ```
+
+# NinjaOne Access Token
 
 # Slash Command Handler
 
