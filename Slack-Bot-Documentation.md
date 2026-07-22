@@ -56,6 +56,16 @@ Stores the organizations the bot will monitor (Only internal orgs)
 
 # NinjaOne Access Token
 
+1. Send the client ID and secret to NInja
+
+2. Request access using the monitoring scope
+
+3. Parses the json and returns the access token to be used for all calls to the Ninja API
+
+```python
+return data ["access_token"]
+```
+
 # Slash Command Handler
 
 **The `/image` command is made using SlackBolt**
