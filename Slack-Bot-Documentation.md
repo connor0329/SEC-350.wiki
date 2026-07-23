@@ -101,6 +101,42 @@ device_locations[d["id"]] = location
 device_offline[d["id"]] = offline
 ```
 
+# Organization and Location Lookup
+
+**These 2 functions convert organization and location IDs into readable names**
+
+```python
+def ninja_org_names(token):
+
+def ninja_location_names(token):
+```
+
+# Disk Space Check 
+
+**The `check_disk_space()` function checks each of the volumes for low disk space**
+
+The devices get skipped if they are:
+
+* Offline
+* Not in an internal organization
+* Capacity or free space is missing
+
+If a drive has less than 10% free space it is added to the low disk list and if it recovers above 15% free space it gets added to the recovered list
+
+# Running the Disk Check
+
+**The `run_disk_check` function runs the full NinjaOne disk monitoring process**
+
+1. Gets the Ninja access token
+2. Pulls the disk volume
+3. Pulls the device names
+4. Pulls org names
+5. Pulls location names
+6. Checks the low or recovered disks lists
+7. Sends slack alerts if necessary
+
+
+
 # Slash Command Handler
 
 **The `/image` command is made using SlackBolt**
