@@ -64,6 +64,43 @@ Stores the organizations the bot will monitor (Only internal orgs)
 return data ["access_token"]
 ```
 
+# Ninja Volume Lookup
+
+**The `ninja_volumes()` function pulls disk information from NinjaOne**
+
+```python
+r = ninja_client.get(f"{NINJA_BASE_URL}/v2/queries/volumes", headers=headers)
+```
+
+Important volume information is returned like:
+
+* Device ID
+* Drive letter
+* Total capacity
+* Free space
+
+Used to calculate the disk space percentages
+
+# Ninja Volume Lookup
+
+The `ninja_device_names` function gets device information 
+
+It creates dictionaries for:
+
+* Device names
+* Organization IDs 
+* Location IDs
+* Offline status
+
+Example:
+
+```python
+names[d["id"]] = name
+device_orgs[d["id"]] = org
+device_locations[d["id"]] = location
+device_offline[d["id"]] = offline
+```
+
 # Slash Command Handler
 
 **The `/image` command is made using SlackBolt**
